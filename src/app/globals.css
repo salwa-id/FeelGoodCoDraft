@@ -1,0 +1,980 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Source: The Feelgood Company Brand Guidelines v1.0 (Aug 2026).
+ * The default Tailwind palette, shadows and blurs are switched off on purpose,
+ * so only brand colours can be used and "no shadows / no glow" is enforced by the build.
+ */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+
+  /* Primary palette (75–80% of any layout) */
+  --color-sunny: #f4a62a; /* signature accent: never for text on cream (1.8:1) */
+  --color-cream: #f6f0e8; /* default background */
+  --color-charcoal: #57534e; /* default text (6.7:1 on cream) */
+
+  /* The logo artwork is black (supplied PNG); it is never recoloured. Also used for header text (9.6:1 on Sunny). */
+  --color-ink: #000000;
+
+  /* Heritage Green, a primary colour since Brand Guidelines v1.1 (Dec 2026). The second
+     background colour, with Cream text (5.4:1). Sunny on it is 3.0:1: large headings only. */
+  --color-green: #426b50;
+
+  /* Secondary palette (20–25%) */
+  --color-sage: #a7b89a; /* dividers, timeline track, subtle backgrounds */
+  --color-terracotta: #d77a5b; /* accent only, never a hero colour */
+  --color-butter: #e9ce7a; /* highlights, illustration, use selectively */
+
+  /*
+   * Headline colour, one switch for the whole site. Sunny for now (Salwa, 10 Dec 2026).
+   * Contrast note: Sunny on cream is 1.8:1, below WCAG AA even for large text (3:1).
+   * Recommendation to the client is Charcoal: change this line to var(--color-charcoal).
+   */
+  --color-headline: var(--color-sunny);
+
+  /* Derived tint for alternating sections (proposal §4). Not in the guidelines: confirm. */
+  --color-cream-deep: #eee5d8;
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Type scale: big headers, small text.
+   * Fluid sizes mix rem + vw so browser text-size settings and zoom still scale them
+   * (WCAG 1.4.4). Ratio between min and max stays under 2.5x.
+   */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-h3--line-height: 1.25;
+  --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h1: clamp(min(2.125rem, 10vw), 1.4rem + 2.6vw, 3.75rem);
+  --text-h1--line-height: 1.05;
+  --text-display: clamp(min(2.5rem, 11vw), 1.4rem + 3.8vw, 4.75rem);
+  --text-display--line-height: 1;
+
+  /* Soft corners only. No pill shapes: the largest radius is for image cards. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 2rem;
+
+  /* Motion (emil-design-eng): strong ease-out for UI, ease-in-out for on-screen movement */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1); /* slow decorative bubbles */
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1); /* long scroll-linked changes: hero, portfolio, focus */
+  /* Any Tailwind transition without its own easing gets the strong ease-out and a UI-length
+     duration, so nothing on the site ever moves on the browser's flat default curve */
+  --default-transition-timing-function: var(--ease-out);
+  --default-transition-duration: 200ms;
+
+  /* Breakpoints in rem so layouts adapt when users enlarge their default text size */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    -webkit-text-size-adjust: 100%; /* no font inflation when the phone rotates */
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--header-h, 0px) + 1rem);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    /* Long words break only when they would overflow (large text on small phones) */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    text-wrap: balance;
+    /* Big headers must survive narrow screens and 200% text without overflowing */
+    overflow-wrap: break-word;
+  }
+
+  /* Only the biggest headline hyphenates; smaller headings wrap at spaces */
+  h1 {
+    hyphens: auto;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+    max-width: 68ch;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* iOS zooms into inputs under 16px */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1rem);
+  }
+
+  /* No 300ms double-tap delay, no accidental double-tap zoom on controls */
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  /* Visible keyboard focus. Charcoal, because Sunny fails 3:1 against cream. */
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* On Heritage Green and dark photos Charcoal disappears (1.3:1): use Sunny there (3:1),
+     and back to Charcoal inside cream cards that sit on the green */
+  .bg-green :focus-visible,
+  .brand-hero :focus-visible {
+    outline-color: var(--color-sunny);
+  }
+
+  .bg-green :is(.bg-cream, .bg-cream-deep) :focus-visible {
+    outline-color: var(--color-charcoal);
+  }
+
+  ::selection {
+    background-color: var(--color-butter);
+    color: var(--color-charcoal);
+  }
+}
+
+/* Page gutter that also clears the notch in landscape */
+@utility page-x {
+  padding-inline-start: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
+  @variant md {
+    padding-inline-start: max(2.5rem, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(2.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@utility page-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+}
+
+/* Vertical rhythm between sections; rem-based so it grows with text size */
+@utility section-y {
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+}
+
+/*
+ * Reduced motion: keep opacity/colour changes, remove movement.
+ * Components should also check prefers-reduced-motion before starting JS motion.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fgc-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Scroll reveal: RevealObserver animates [data-reveal] with the Web Animations API ---------- */
+
+/* ---------- Home hero (Hero) ---------- */
+.hero {
+  --hero-offset: 6rem;
+  position: relative;
+  height: 360svh; /* three scenes; scene two gets the longest stretch */
+  background-color: var(--color-cream);
+}
+
+.hero-stage {
+  position: sticky;
+  top: var(--header-h, 0px); /* sits under the sticky header */
+  height: calc(100svh - var(--hero-offset));
+  min-height: 20rem;
+  overflow: hidden;
+}
+
+.hero-bubbles {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(100svh - var(--hero-offset));
+  pointer-events: none;
+}
+
+/*
+ * Colour layers. Each one is masked by a circle that grows from below the stage, so the new
+ * colour rises like a curtain. Ease-in-out and a long duration keep it soft; scrolling back
+ * reverses it from wherever it is (transitions, not keyframes).
+ */
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 50% 115%);
+  transition: clip-path 1400ms var(--ease-glide);
+  pointer-events: none;
+}
+
+.hero-layer--green {
+  background-color: var(--color-green);
+}
+
+.hero-layer--sunny {
+  background-color: var(--color-sunny);
+}
+
+.hero[data-scene="1"] .hero-layer--green,
+.hero[data-scene="2"] .hero-layer--green,
+.hero[data-scene="2"] .hero-layer--sunny {
+  clip-path: circle(150% at 50% 115%);
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem max(1.25rem, env(safe-area-inset-right, 0px)) 1.5rem
+    max(1.25rem, env(safe-area-inset-left, 0px));
+  opacity: 0;
+  transform: translateY(1.5rem);
+  filter: blur(6px);
+  visibility: hidden;
+  transition:
+    opacity 700ms var(--ease-glide),
+    transform 900ms var(--ease-glide),
+    filter 700ms var(--ease-glide),
+    visibility 0s linear 700ms;
+}
+
+.hero-scene p {
+  margin-inline: auto;
+}
+
+/* The incoming scene waits for the colour to rise behind it */
+.hero[data-scene="0"] [data-scene-index="0"],
+.hero[data-scene="1"] [data-scene-index="1"],
+.hero[data-scene="2"] [data-scene-index="2"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  transition-delay: 350ms, 350ms, 350ms, 0s;
+}
+
+.hero-cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+}
+
+.hero-cue-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-butter);
+  transition: transform 150ms var(--ease-out);
+  animation: fgc-nudge 2.4s var(--ease-in-out) 1.5s 3;
+}
+
+.hero-cue:active .hero-cue-dot {
+  transform: scale(0.95);
+}
+
+@keyframes fgc-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.35rem);
+  }
+}
+
+/* Logo size: never wider than 22rem or 62vw, and short enough for a phone in landscape */
+.hero-logo {
+  width: min(19rem, 58vw, (100svh - var(--hero-offset)) * 1);
+}
+
+/* Stacked fallback: a scene taller than the screen (set by Hero), JavaScript off, or reduced motion */
+.hero[data-stack] {
+  height: auto;
+}
+.hero[data-stack] .hero-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+.hero[data-stack] .hero-layer,
+.hero[data-stack] .hero-cue {
+  display: none;
+}
+.hero[data-stack] .hero-scene {
+  position: relative;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+.hero[data-stack] .hero-scene--first {
+  min-height: calc(100svh - var(--hero-offset));
+}
+.hero[data-stack] .hero-scene--green {
+  background-color: var(--color-green);
+}
+.hero[data-stack] .hero-scene--sunny {
+  background-color: var(--color-sunny);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+  .hero .hero-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .hero .hero-layer,
+  .hero .hero-cue {
+    display: none;
+  }
+  .hero .hero-scene {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    visibility: visible;
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .hero .hero-scene--first {
+    min-height: calc(100svh - var(--hero-offset));
+  }
+  .hero .hero-scene--green {
+    background-color: var(--color-green);
+  }
+  .hero .hero-scene--sunny {
+    background-color: var(--color-sunny);
+  }
+}
+
+/* ---------- Disclosure (<details>): lifecycle stages ---------- */
+.disclosure-summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Smooth open and close where supported (Chrome, Safari 18.4+); instant elsewhere */
+@supports (interpolate-size: allow-keywords) {
+  .disclosure {
+    interpolate-size: allow-keywords;
+  }
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 450ms var(--ease-glide),
+      opacity 450ms var(--ease-glide),
+      content-visibility 450ms allow-discrete;
+  }
+  .disclosure[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* ---------- Philosophy Venn: the active circle fills from its centre ---------- */
+.venn-fill {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.001);
+  transition: transform 900ms var(--ease-glide);
+}
+
+.venn-label {
+  transition: fill 500ms var(--ease-glide);
+}
+
+[data-active] > .venn-fill {
+  transform: scale(1);
+}
+
+/* The open item's description: grid rows animate from 0fr to 1fr, so height eases smoothly */
+.venn-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--ease-out),
+    opacity 240ms var(--ease-out);
+}
+
+.venn-body[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* ---------- Scroll-pinned sections: portfolio brands and areas of focus ---------- */
+.pinned[data-mode="pin"] {
+  height: calc(var(--steps) * var(--step, 60svh) + 100svh);
+}
+
+.pinned[data-mode="pin"] .pinned-stage {
+  position: sticky;
+  top: var(--header-h, 0px);
+  height: calc(100svh - var(--header-h, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+  padding-block: clamp(1.25rem, 4svh, 4rem);
+}
+
+.pinned:not([data-mode="pin"]) .pin-only,
+.pinned[data-mode="pin"] .static-only {
+  display: none;
+}
+
+/* Portfolio strip: the active brand opens wide, the others fold into narrow labelled panels */
+/* The strip takes the height left over after the heading and caption, within limits */
+.folio-strip {
+  display: flex;
+  gap: 0.5rem;
+  height: clamp(13rem, 100svh - var(--header-h, 4rem) - 21rem, 30rem);
+}
+
+@media (min-width: 48rem) {
+  .folio-strip {
+    gap: 0.75rem;
+    height: clamp(16rem, 100svh - var(--header-h, 5rem) - 18rem, 32rem);
+  }
+}
+
+/* Pinned: the strip takes whatever height the heading and caption leave, so it fits any
+   laptop screen and the scroll animation always runs (Salwa, 13 Dec 2026) */
+.pinned[data-mode="pin"] .folio-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pinned[data-mode="pin"] .folio-strip {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 9rem;
+  max-height: 34rem;
+}
+
+.folio-caption {
+  animation: fgc-caption 400ms var(--ease-out) both;
+}
+
+@keyframes fgc-caption {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+}
+
+.folio-panel {
+  position: relative;
+  cursor: pointer;
+  max-width: none; /* list items are capped at 68ch for reading; panels are not text */
+  flex: 1 1 0;
+  min-width: 2.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: flex-grow 800ms var(--ease-glide);
+}
+
+.folio-panel[data-active] {
+  flex-grow: 6;
+  cursor: default;
+}
+
+.folio-shade {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-green) 62%, transparent);
+  transition: opacity 800ms var(--ease-glide);
+}
+
+.folio-panel[data-active] .folio-shade {
+  opacity: 0;
+}
+
+.folio-image {
+  transition:
+    transform 1200ms var(--ease-glide),
+    filter 800ms var(--ease-glide);
+  transform: scale(1.08);
+  filter: saturate(0.7);
+}
+
+.folio-panel[data-active] .folio-image {
+  transform: none;
+  filter: none;
+}
+
+.folio-label {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  white-space: nowrap;
+  transition: opacity 500ms var(--ease-glide);
+}
+
+.folio-panel[data-active] .folio-label {
+  opacity: 0;
+}
+
+.step-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(1rem);
+  filter: blur(6px);
+  visibility: hidden;
+  transition:
+    opacity 600ms var(--ease-glide),
+    transform 700ms var(--ease-glide),
+    filter 600ms var(--ease-glide),
+    visibility 0s linear 600ms;
+}
+
+.step-copy[data-state="before"] {
+  transform: translateY(-1rem);
+}
+
+.step-copy[data-state="active"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  transition-delay: 200ms, 200ms, 200ms, 0s;
+}
+
+/* Beside the wheel (md and up) the description sits on the same line as the title in focus */
+@media (min-width: 48rem) {
+  .focus-copy {
+    height: calc(var(--row) * 3);
+    align-items: center;
+  }
+}
+
+/* Areas of focus: a wheel of titles; the one in focus grows and turns Sunny */
+.focus-grid {
+  --row: clamp(4.25rem, 11svh, 6.5rem);
+}
+
+.focus-wheel {
+  position: relative;
+  height: calc(var(--row) * 3);
+  overflow: hidden;
+}
+
+.focus-track {
+  position: absolute;
+  top: var(--row);
+  left: 0;
+  width: 100%;
+  transition: transform 1000ms var(--ease-glide);
+}
+
+.focus-title {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  transform-origin: left center;
+  transform: scale(0.66);
+  opacity: 0.3;
+  filter: blur(2px);
+  color: var(--color-green);
+  transition:
+    transform 1000ms var(--ease-glide),
+    opacity 800ms var(--ease-glide),
+    filter 800ms var(--ease-glide),
+    color 800ms var(--ease-glide);
+}
+
+.focus-title[data-state="active"] {
+  transform: none;
+  opacity: 1;
+  filter: none;
+  color: var(--color-headline);
+}
+
+/* ---------- Lifecycle: the chosen stage's list fades up ---------- */
+.lc-panel:not([hidden]) {
+  animation: fgc-caption 320ms var(--ease-out) both;
+}
+
+/* Each item in the chosen stage rises in turn, 70ms apart */
+.lc-panel:not([hidden]) .lc-item {
+  animation: fgc-caption 360ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 50ms);
+}
+
+/* Smooth jumps for in-page links, only when motion is welcome. data-scroll-behavior on <html>
+   tells Next.js to switch it off during page changes, so a new page opens at the top at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Print: everything visible, no sticky or decorative layers ---------- */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  header {
+    position: static !important;
+  }
+  .hero-bubbles,
+  .hero-layer,
+  .hero-cue {
+    display: none;
+  }
+  .hero {
+    height: auto;
+  }
+  .hero-stage {
+    position: static;
+    height: auto;
+  }
+  .hero-scene {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    visibility: visible;
+  }
+  .disclosure::details-content {
+    block-size: auto;
+    opacity: 1;
+    content-visibility: visible;
+  }
+}
+
+/* ---------- Publication logos marquee ---------- */
+.marquee-track {
+  animation: fgc-marquee 32s linear infinite;
+}
+
+/* Hover pauses only on devices that really hover, so a tap never leaves it stuck */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fgc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-row[aria-hidden] {
+    display: none;
+  }
+}
+
+/* ---------- Page transitions (React ViewTransition around <main>) ---------- */
+::view-transition-old(.page) {
+  animation: fgc-page-out 220ms var(--ease-out) both;
+}
+
+::view-transition-new(.page) {
+  animation: fgc-page-in 320ms var(--ease-out) 60ms both;
+}
+
+@keyframes fgc-page-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes fgc-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: none;
+  }
+}
+
+/* ---------- Loader: once per visit (Salwa's reference, 13 Dec 2026) ---------- */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: var(--color-cream);
+  transition: opacity 500ms var(--ease-out);
+  /* Safety net: gone after 4s even if the script that ends it never runs */
+  animation: fgc-loader-away 1ms linear 4s forwards;
+}
+
+.js:not(.no-loader) .site-loader {
+  display: flex;
+}
+
+.site-loader > * {
+  transition: opacity 150ms var(--ease-out);
+}
+
+.site-loader[data-done] {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 150ms;
+}
+
+.js:not(.no-loader) .site-loader[data-gone] {
+  display: none;
+}
+
+.site-loader[data-done] > * {
+  opacity: 0;
+}
+
+.site-loader-logo {
+  width: 11.25rem;
+  animation: fgc-loader-in 600ms var(--ease-out) both;
+}
+
+@media (min-width: 48rem) {
+  .site-loader-logo {
+    width: 13.75rem;
+  }
+}
+
+.site-loader-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-charcoal);
+  animation: fgc-loader-dot 900ms var(--ease-in-out) infinite both;
+}
+
+@keyframes fgc-loader-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes fgc-loader-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-0.375rem);
+  }
+}
+
+@keyframes fgc-loader-away {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+@media print {
+  .site-loader {
+    display: none !important;
+  }
+}
+
+/* ---------- Every section fills the screen under the header (Salwa, 13 Dec 2026) ----------
+   Content centres vertically; a section with more content simply grows. Pinned sections
+   keep their own scroll height. */
+main > section:not(.hero, .marquee, [data-mode="pin"]) {
+  min-height: calc(100svh - var(--header-h, 4.5rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---------- Brand page hero: one screen under the header ---------- */
+.brand-hero {
+  min-height: calc(100svh - var(--header-h, 4.5rem));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-hero-photo {
+    animation: fgc-slow-zoom 24s var(--ease-in-out) infinite alternate;
+  }
+  .brand-hero-cue {
+    animation: fgc-cue 2.4s var(--ease-in-out) infinite;
+  }
+  [data-enter] {
+    animation: fgc-caption 900ms var(--ease-out) 150ms both;
+  }
+}
+
+@keyframes fgc-slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fgc-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.375rem);
+  }
+}
+
+/* Who we are and the logo band share one screen */
+.marquee {
+  height: var(--marquee-h, 8rem);
+}
+
+main > section#who {
+  min-height: calc(100svh - var(--header-h, 4.5rem) - var(--marquee-h, 8rem));
+}
+
+/* ---------- Enquiry form ---------- */
+/* The CV upload shows only for careers enquiries (Salwa, 14 Dec 2026). CSS reads the native
+   select, so it works with or without JavaScript; the server ignores files for other choices. */
+.enquiry-form:not(:has(select[name="enquiry"] option[value="careers"]:checked)) .careers-only {
+  display: none;
+}
+
+/* With the upload hidden, "Which brand or project?" takes the full row */
+@media (min-width: 40rem) {
+  .enquiry-form:not(:has(select[name="enquiry"] option[value="careers"]:checked)) :has(> #about-label) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The styled dropdown list: opens with a short fade and scale from the top edge */
+.select-list {
+  transform-origin: top center;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    visibility 0s linear 150ms;
+  opacity: 0;
+  transform: scale(0.97) translateY(-0.25rem);
+  visibility: hidden;
+}
+
+.select-list[data-open] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
