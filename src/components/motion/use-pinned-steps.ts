@@ -41,8 +41,8 @@ export function usePinnedSteps(
     };
 
     const measure = () => {
-      const header = document.querySelector("header")?.offsetHeight ?? 0;
-      const available = window.innerHeight - header;
+      // The stage fills the whole screen: the header fades away while scrolling (15 Dec 2026)
+      const available = window.innerHeight;
       // Try the pinned layout, then fall back if the reader prefers less motion or it does not fit
       section.dataset.mode = "pin";
       const fits = stage.scrollHeight <= available + 1 && window.innerHeight >= 480;

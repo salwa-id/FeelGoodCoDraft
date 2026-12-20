@@ -5,7 +5,10 @@ import { legalNav, mainNav, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    ...mainNav.map((item) => item.href).filter((href) => href !== "/awards" || !hasPlaceholderAwards),
+    ...mainNav
+      .filter((item) => !item.children)
+      .map((item) => item.href)
+      .filter((href) => href !== "/awards" || !hasPlaceholderAwards),
     ...brands.map((brand) => `/brands/${brand.slug}`),
     ...legalNav.map((item) => item.href),
   ];

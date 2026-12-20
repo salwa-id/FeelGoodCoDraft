@@ -14,19 +14,27 @@ export const site = {
     "The Feelgood Company is a Bahrain-based hospitality and management consulting group focused on creating, operating and growing distinctive food, beverage and lifestyle concepts.",
   /* Sourcebook, Our philosophy */
   tagline: "We combine the creativity of hospitality with the discipline of business.",
-  /* TODO(client): public contact email. The brochure lists a founder's address; confirm which to publish. */
-  contactEmail: "",
+  /* Brochure 2026 (15 Dec edition), Contact: for business enquiries, partnerships, collaborations and media */
+  contactEmail: "team@thefeelgood.co",
   /* TODO(client): Instagram handle. The footer hides the link while this is empty. */
   instagram: "",
   address: { country: "BH", countryName: "Bahrain" },
 } as const;
 
-export type NavItem = { label: string; href: string };
+import { brands } from "./brands";
 
-/* Jakob's law: logo top-left goes home, primary links top-right, same links in the footer. */
+export type NavItem = { label: string; href: string; children?: NavItem[] };
+
+/* Jakob's law: logo top-left goes home, primary links top-right, same links in the footer.
+   Brands opens a short list of the brand pages (client team, 15 Dec 2026). */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  {
+    label: "Brands",
+    href: "/brands",
+    children: brands.map((b) => ({ label: b.name, href: `/brands/${b.slug}` })),
+  },
   { label: "Awards", href: "/awards" },
   { label: "Contact", href: "/contact" },
 ];

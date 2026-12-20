@@ -25,7 +25,7 @@ export function FounderCard({ founder, delay = 0 }: { founder: Founder; delay?: 
         <div className="flex min-w-[min(100%,9rem)] flex-1 flex-col gap-1">
           <h3 className="text-h3 font-bold text-green">{founder.name}</h3>
           <p className="text-xs font-bold tracking-[0.06em]">{founder.role}</p>
-          <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2">
             <span className="text-xl leading-none font-black text-sunny tabular-nums">{founder.years}+</span>
             <span className="text-xs font-bold">years of experience</span>
           </p>

@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { contact } from "@/content/contact";
 import { EnquiryForm } from "./enquiry-form";
@@ -12,6 +13,18 @@ export function ContactSection({ as = "h2" }: { as?: "h1" | "h2" }) {
           {contact.title}
         </SectionHeading>
         <p className="mt-4 text-center text-sm text-cream">{contact.lead}</p>
+        {/* Brochure 2026 (15 Dec edition): business enquiries, partnerships and media by email too */}
+        {site.contactEmail ? (
+          <p className="mt-1 text-center text-sm text-cream">
+            Or email{" "}
+            <a
+              href={`mailto:${site.contactEmail}`}
+              className="font-bold underline decoration-sunny decoration-2 underline-offset-4 hover:decoration-cream"
+            >
+              {site.contactEmail}
+            </a>
+          </p>
+        ) : null}
         <div className="mt-8 w-full rounded-xl bg-cream-deep p-6 sm:p-10" data-reveal>
           <EnquiryForm tone="cream" />
         </div>

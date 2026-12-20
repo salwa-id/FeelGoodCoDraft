@@ -112,8 +112,10 @@ export function Venn({ items, className }: { items: Item[]; className?: string }
               data-reveal
               style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
               className={cn(
-                "rounded-lg px-5 transition-[background-color] duration-[320ms] ease-[var(--ease-out)]",
-                on ? "bg-cream-deep" : "bg-transparent",
+                "rounded-lg px-5 ring-1 transition-[background-color,box-shadow] duration-[320ms] ease-[var(--ease-out)]",
+                on
+                  ? "bg-cream-deep ring-transparent"
+                  : "bg-transparent ring-green/25 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream-deep/60 [@media(hover:hover)_and_(pointer:fine)]:hover:ring-green/50",
               )}
             >
               <button
@@ -121,20 +123,32 @@ export function Venn({ items, className }: { items: Item[]; className?: string }
                 aria-expanded={on}
                 aria-controls={`venn-${item.id}`}
                 onClick={() => choose(i)}
-                className="flex min-h-12 w-full items-center gap-3 text-left text-base font-bold text-green"
+                className="flex min-h-13 w-full items-center gap-4 text-left text-base font-bold text-green"
               >
+                <span aria-hidden="true" className="text-xs font-black text-sunny tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.title}</span>
+                {/* Plus when closed, minus when open: the familiar accordion sign */}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "size-2.5 flex-none rounded-full border border-green transition-[background-color] duration-300 ease-[var(--ease-out)]",
-                    on ? "bg-green" : "bg-transparent",
+                    "relative flex size-7 flex-none items-center justify-center rounded-full border transition-[background-color,border-color] duration-300 ease-[var(--ease-out)]",
+                    on ? "border-green bg-green text-cream" : "border-green/40 text-green",
                   )}
-                />
-                {item.title}
+                >
+                  <span className="absolute h-0.5 w-3 rounded-sm bg-current" />
+                  <span
+                    className={cn(
+                      "absolute h-3 w-0.5 rounded-sm bg-current transition-transform duration-300 ease-[var(--ease-out)]",
+                      on && "scale-y-0",
+                    )}
+                  />
+                </span>
               </button>
               <div id={`venn-${item.id}`} className="venn-body" data-open={on ? "" : undefined}>
                 <div className="overflow-hidden">
-                  <p className="pb-4 pl-[1.375rem] text-sm">{item.body}</p>
+                  <p className="pr-11 pb-4 pl-[2.125rem] text-sm">{item.body}</p>
                 </div>
               </div>
             </li>

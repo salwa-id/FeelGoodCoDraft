@@ -28,8 +28,8 @@ export type Brand = {
 };
 
 export const brandsSection = {
-  kicker: "Brand ownership & development",
-  title: "Portfolio brands",
+  kicker: "Brand development & partnerships",
+  title: "Our brand portfolio & strategic partnerships",
 };
 
 export const brands: Brand[] = [
@@ -44,8 +44,8 @@ export const brands: Brand[] = [
       "Rooted in Ramenara’s feelgood ethos.",
     ],
     role: [
-      "TFG Co. owns and developed the Ramenara IP, licensing it to Ramenara WLL, the operating company. TFG Co. is the brand, marketing and innovation engine, guiding the concept’s identity and ongoing development.",
-      "TFG Co. further provides outsourced management services to Ramenara in the areas of people, marketing & communication, and operations.",
+      "The Feelgood Company created and developed the Ramenara brand, owns its intellectual property and licenses it to Ramenara WLL, the operating company.",
+      "As the driving force behind the brand, The Feelgood Company leads its creative and culinary direction, brand development, marketing, innovation and strategic growth, while providing ongoing management support across people and operations.",
     ],
     cover: {
       src: "/images/brands/ramenara-cover.jpg",
@@ -79,13 +79,14 @@ export const brands: Brand[] = [
     name: "Florencia",
     tagline: "Artisanal gelato",
     summary:
-      "A Bahrain-based artisanal ice cream concept built around handmade products and distinctive flavours.",
+      "A Bahrain-based artisanal gelato brand built around handcrafted products, distinctive flavours and a passion for the craft.",
     overview: [
-      "Florencia is a Bahrain-based artisanal ice cream concept built around handmade products and distinctive flavors. Its founder’s approach combines natural, quality ingredients with a personal connection to the craft.",
-      "The business spans retail outlets and other sales channels, with opportunities to strengthen brand consistency and commercial performance.",
+      "Florencia is a Bahrain-based artisanal gelato brand built around handcrafted products, distinctive flavours and a passion for the craft. Its founder combines quality natural ingredients with creativity and a deeply personal approach to gelato making.",
+      "Through its retail presence and multiple sales channels, Florencia brings its distinctive approach to artisanal gelato to a growing audience.",
     ],
     role: [
-      "TFG Co. provides management consulting services to Florencia, supporting business planning, financial analysis and outlet performance improvement. This includes guidance on brand evolution, helping refine the brand’s positioning and customer experience while preserving its identity.",
+      "The Feelgood Company works closely with Florencia as a strategic development partner, providing management consulting and ongoing business advisory services.",
+      "Our involvement spans business planning, financial analysis, operational improvement, brand positioning and creative development, with a focus on strengthening the business, enhancing the customer experience and supporting sustainable commercial growth while preserving the founder’s vision and the brand’s distinctive identity.",
     ],
     cover: {
       src: "/images/brands/florencia-cover.jpg",
@@ -121,12 +122,13 @@ export const brands: Brand[] = [
     summary:
       "Greek and Mediterranean hospitality in a relaxed family-bistro setting, welcoming guests since 2003.",
     overview: [
-      "Founded by Mano and Rena Babiolakis in Bahrain, Manos brings Greek and Mediterranean hospitality to a relaxed family-bistro setting. Its story reflects family recipes and a tradition of welcoming guests with warmth.",
-      "The offering combines Mediterranean dishes, steaks and food made for sharing, with a focus on generous hospitality and a sense of belonging.",
-      "TFG Co.’s Managing Partner, Pavlos Babiolakis, took over the business in 2020.",
+      "Founded by Manos and Rena Babiolakis in Bahrain in 2003, Manos brings Greek and Mediterranean hospitality to a relaxed family bistro setting, inspired by family recipes and a longstanding tradition of bringing people together around the table.",
+      "Its offering combines Mediterranean dishes, steaks and food made for sharing, with an emphasis on generous hospitality and a genuine sense of belonging.",
+      "In 2020, Pavlos Babiolakis, Managing Partner of The Feelgood Company, took over the family business, carrying its legacy forward.",
     ],
     role: [
-      "Manos forms part of the founders’ hospitality experience. TFG Co. contributes as a brand-development and innovation engine, drawing on that experience to inform concept direction and the guest offering.",
+      "Manos represents part of the founding partners’ hospitality heritage and operational experience.",
+      "The Feelgood Company supports the continued evolution of the brand through creative direction, concept development and innovation, building on its established identity while shaping its future guest experience and culinary offering.",
     ],
     cover: {
       src: "/images/brands/manos-cover.jpg",
@@ -162,11 +164,12 @@ export const brands: Brand[] = [
     summary:
       "A Greek bakery inspired by three generations of family recipes and the Manos family’s culinary heritage.",
     overview: [
-      "Zimari, meaning “dough” in Greek, is a Greek bakery concept in Bahrain inspired by three generations of family recipes and the Manos family’s culinary heritage.",
-      "The concept offers a selection of traditional Greek sweet and savory baked goods, bringing the flavors and warmth of Greek home baking to the local market.",
+      "Zimari, meaning ‘dough’ in Greek, is a Greek bakery concept in Bahrain inspired by three generations of family recipes and the Manos family’s culinary heritage.",
+      "Offering a selection of traditional Greek sweet and savoury baked goods, Zimari brings the authentic flavours, traditions and warmth of Greek home baking to Bahrain.",
     ],
     role: [
-      "TFG Co. serves as the brand’s development and innovation engine. The focus connects the concept’s family heritage with its evolving identity and customer experience.",
+      "The Feelgood Company supports the development and creative direction of Zimari, translating generations of family recipes and culinary traditions into a contemporary bakery brand.",
+      "Its role focuses on shaping the brand’s identity, developing its product offering and evolving the customer experience, while preserving the authenticity of its Greek heritage.",
     ],
     cover: {
       src: "/images/brands/zimari-cover.jpg",

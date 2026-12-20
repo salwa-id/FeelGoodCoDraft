@@ -3,7 +3,9 @@ import { whatWeDo } from "@/content/home";
 
 /*
  * Brochure p8, Three business verticals, as cream cards on green: colour bar, number, title and
- * description. The cards fade up one after another.
+ * description. The cards fade up one after another. No green text on a green section (client
+ * team, 15 Dec 2026). Colours follow brochure p9 (terracotta, Sunny, then Charcoal in place of
+ * green), as Salwa asked on 20 Dec 2026.
  */
 export function WhatWeDo() {
   return (
@@ -21,10 +23,10 @@ export function WhatWeDo() {
               className="flex flex-col rounded-lg bg-cream p-6 text-charcoal md:p-7"
             >
               <span aria-hidden="true" className={`h-1 w-10 ${vertical.bar}`} />
-              <span aria-hidden="true" className="mt-5 text-h2 font-light text-green tabular-nums">
+              <span aria-hidden="true" className={`mt-5 text-h2 font-bold tabular-nums ${vertical.text}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-3 max-w-[18ch] text-h3 font-bold text-green">{vertical.title}</h3>
+              <h3 className={`mt-3 max-w-[18ch] text-h3 font-bold ${vertical.text}`}>{vertical.title}</h3>
               <p className="mt-3 text-sm">{vertical.body}</p>
             </li>
           ))}

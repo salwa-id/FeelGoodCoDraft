@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FounderCard } from "@/components/about/founder";
-import { PersonRow } from "@/components/about/person";
+import { SpecialistCard } from "@/components/about/specialist";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { about, aboutPhoto } from "@/content/about";
 import { pageMetadata } from "@/lib/seo";
@@ -49,13 +49,23 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="specialists-title" className="bg-green section-y page-x text-cream">
-        <div className="mx-auto w-full max-w-3xl">
+        {/* Brochure p7: the specialists in two groups, Corporate and Operational */}
+        <div className="page-width">
           <SectionHeading kicker={team.title} id="specialists-title" tone="green">
             {team.specialistsTitle}
           </SectionHeading>
-          <div className="mt-10 flex flex-col gap-12">
-            {team.specialists.map((person) => (
-              <PersonRow key={person.name} person={person} size="md" />
+          <div className="mt-10 flex flex-col gap-10">
+            {team.specialistGroups.map((group) => (
+              <div key={group.title} className="flex flex-col gap-4">
+                <h3 className="text-xs font-bold tracking-[0.06em] text-cream" data-reveal>
+                  {group.title}
+                </h3>
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                  {group.people.map((person, i) => (
+                    <SpecialistCard key={person.name} person={person} delay={i * 110} />
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

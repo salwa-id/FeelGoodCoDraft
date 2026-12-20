@@ -19,7 +19,11 @@ export function SiteFooter() {
           <Logo className="w-28 text-ink md:w-32" label="" />
         </Link>
         <nav aria-label="Footer" className="md:justify-self-center">
-          <NavLinks items={mainNav} className="flex flex-wrap gap-x-5 md:justify-center md:gap-x-8" />
+          <NavLinks
+            items={mainNav}
+            menuPlacement="above"
+            className="flex flex-wrap gap-x-5 md:justify-center md:gap-x-8"
+          />
         </nav>
         {/* TODO(client): Instagram handle. Placeholder link until it is confirmed. */}
         <a

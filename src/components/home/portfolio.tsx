@@ -52,90 +52,97 @@ export function Portfolio() {
       <div ref={stageRef} className="pinned-stage py-[clamp(2.5rem,2rem+2vw,4.5rem)]">
         <div className="folio-body page-width">
           <div className="flex items-end justify-between gap-6">
-            <SectionHeading kicker={brandsSection.kicker} id="brands-title">
+            <SectionHeading kicker={brandsSection.kicker} id="brands-title" className="min-w-0">
               {brandsSection.title}
             </SectionHeading>
-            <p aria-hidden="true" className="pb-5 text-xs font-bold tracking-[0.1em] text-green tabular-nums">
+            <p
+              aria-hidden="true"
+              className="hidden shrink-0 pb-5 text-xs font-bold tracking-[0.1em] text-green tabular-nums sm:block"
+            >
               {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </p>
           </div>
 
-          <div
-            className="folio-strip mt-6 touch-pan-y"
-            onPointerDown={(e) => (swipeX.current = e.clientX)}
-            onPointerUp={(e) => {
-              if (swipeX.current === null) return;
-              const dx = e.clientX - swipeX.current;
-              swipeX.current = null;
-              if (Math.abs(dx) > 45) goTo(active + (dx < 0 ? 1 : -1));
-            }}
-            onPointerCancel={() => (swipeX.current = null)}
-          >
-            {brands.map((b, i) => {
-              const on = i === active;
-              return (
-                <button
-                  key={b.slug}
-                  type="button"
-                  aria-label={`Show ${b.name}`}
-                  aria-pressed={on}
-                  onClick={() => goTo(i)}
-                  onKeyDown={(e) => {
-                    if (e.key === "ArrowRight") goTo(i + 1);
-                    if (e.key === "ArrowLeft") goTo(i - 1);
-                  }}
-                  data-active={on ? "" : undefined}
-                  className="folio-panel text-left text-cream"
-                >
-                  <Image
-                    src={b.cover.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 60rem, 80vw"
-                    className="folio-image object-cover"
-                  />
-                  <span className="folio-shade" />
-                  <span aria-hidden="true" className="absolute top-3 left-3 text-xs font-bold tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span aria-hidden="true" className="folio-label text-sm font-bold tracking-[0.12em]">
-                    {b.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 items-end gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10">
-            <div key={brand.slug} className="folio-caption min-w-0" aria-live="polite">
-              <h3 className="text-h3 font-bold text-green">{brand.name}</h3>
-              <p className="mt-0.5 text-xs font-bold tracking-[0.06em] text-charcoal/80">{brand.tagline}</p>
-              <p className="mt-2 max-w-[60ch] text-sm">{brand.summary}</p>
-              <Link
-                href={`/brands/${brand.slug}`}
-                className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-green px-5 text-sm font-bold text-cream transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-green/90 active:scale-[0.97]"
-              >
-                Explore {brand.name}
-                <Arrow />
-              </Link>
+          {/* On wide screens the strip shares the row with the caption, so the photos are not
+              stretched into a wide letterbox (client team, 15 Dec 2026) */}
+          <div className="folio-main mt-6">
+            <div
+              className="folio-strip touch-pan-y"
+              onPointerDown={(e) => (swipeX.current = e.clientX)}
+              onPointerUp={(e) => {
+                if (swipeX.current === null) return;
+                const dx = e.clientX - swipeX.current;
+                swipeX.current = null;
+                if (Math.abs(dx) > 45) goTo(active + (dx < 0 ? 1 : -1));
+              }}
+              onPointerCancel={() => (swipeX.current = null)}
+            >
+              {brands.map((b, i) => {
+                const on = i === active;
+                return (
+                  <button
+                    key={b.slug}
+                    type="button"
+                    aria-label={`Show ${b.name}`}
+                    aria-pressed={on}
+                    onClick={() => goTo(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowRight") goTo(i + 1);
+                      if (e.key === "ArrowLeft") goTo(i - 1);
+                    }}
+                    data-active={on ? "" : undefined}
+                    className="folio-panel text-left text-cream"
+                  >
+                    <Image
+                      src={b.cover.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 64rem) 60rem, 80vw"
+                      className="folio-image object-cover"
+                    />
+                    <span className="folio-shade" />
+                    <span aria-hidden="true" className="absolute top-3 left-3 text-xs font-bold tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span aria-hidden="true" className="folio-label text-sm font-bold tracking-[0.12em]">
+                      {b.name}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="flex items-center pb-4">
-              {brands.map((b, i) => (
-                <button
-                  key={b.slug}
-                  type="button"
-                  aria-label={`Go to ${b.name}`}
-                  onClick={() => goTo(i)}
-                  className="flex h-11 min-w-6 items-center justify-center px-1"
+
+            <div className="folio-side flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10 lg:flex-col lg:items-start lg:justify-center lg:gap-6">
+              <div key={brand.slug} className="folio-caption min-w-0" aria-live="polite">
+                <h3 className="text-h3 font-bold text-green">{brand.name}</h3>
+                <p className="mt-0.5 text-xs font-bold tracking-[0.06em] text-charcoal/80">{brand.tagline}</p>
+                <p className="mt-2 max-w-[60ch] text-sm">{brand.summary}</p>
+                <Link
+                  href={`/brands/${brand.slug}`}
+                  className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-green px-5 text-sm font-bold text-cream transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-green/90 active:scale-[0.97]"
                 >
-                  <span
-                    className={cn(
-                      "block h-1.5 rounded-sm transition-[width,background-color] duration-500 ease-[var(--ease-glide)]",
-                      i === active ? "w-8 bg-green" : "w-2.5 bg-green/30",
-                    )}
-                  />
-                </button>
-              ))}
+                  Explore {brand.name}
+                  <Arrow />
+                </Link>
+              </div>
+              <div className="-ml-1 flex items-center">
+                {brands.map((b, i) => (
+                  <button
+                    key={b.slug}
+                    type="button"
+                    aria-label={`Go to ${b.name}`}
+                    onClick={() => goTo(i)}
+                    className="flex h-11 min-w-6 items-center justify-center px-1"
+                  >
+                    <span
+                      className={cn(
+                        "block h-1.5 rounded-sm transition-[width,background-color] duration-500 ease-[var(--ease-glide)]",
+                        i === active ? "w-8 bg-green" : "w-2.5 bg-green/30",
+                      )}
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

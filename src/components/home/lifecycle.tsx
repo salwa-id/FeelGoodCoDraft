@@ -39,7 +39,7 @@ export function Lifecycle() {
             style={{ left: `${50 / n}%`, width: `${span}%` }}
           >
             <span
-              className="absolute inset-y-0 left-0 bg-green transition-[width] duration-700 ease-[var(--ease-glide)]"
+              className="absolute inset-y-0 left-0 bg-green transition-[width] duration-[900ms] ease-[var(--ease-glide)]"
               style={{ width: `${((ready ? active : n - 1) / (n - 1)) * 100}%` }}
             />
           </span>
@@ -68,7 +68,7 @@ export function Lifecycle() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex h-[var(--num)] items-end text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-none font-black tabular-nums transition-colors duration-300 ease-[var(--ease-out)] [--num:1.75rem] md:[--num:2.75rem]",
+                      "flex h-[var(--num)] items-end text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-none font-black tabular-nums transition-colors duration-500 ease-[var(--ease-in-out)] [--num:1.75rem] md:[--num:2.75rem]",
                       on ? "text-sunny" : reached ? "text-green" : "text-green/25 group-hover:text-green/50",
                     )}
                   >
@@ -78,14 +78,14 @@ export function Lifecycle() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "relative size-4 rounded-full border-2 transition-[background-color,border-color,transform] duration-300 ease-[var(--ease-out)] group-active:scale-90",
+                      "relative size-4 rounded-full border-2 transition-[background-color,border-color,transform] duration-500 ease-[var(--ease-in-out)] group-active:scale-90",
                       reached ? "border-green bg-green" : "border-green/30 bg-cream-deep",
                       on && "scale-125 border-sunny bg-sunny",
                     )}
                   />
                   <span
                     className={cn(
-                      "max-w-[16ch] text-xs leading-snug [overflow-wrap:anywhere] transition-colors duration-300 ease-[ease] sm:text-sm",
+                      "max-w-[16ch] text-xs leading-snug [overflow-wrap:anywhere] transition-colors duration-500 ease-[var(--ease-in-out)] sm:text-sm",
                       on ? "font-bold text-green" : "font-medium text-charcoal",
                     )}
                   >
@@ -104,9 +104,13 @@ export function Lifecycle() {
               role="tabpanel"
               id={`lc-panel-${i}`}
               aria-labelledby={`lc-tab-${i}`}
-              hidden={ready && active !== i}
+              /* All panels share one grid cell and stay laid out, so the box is always the size of
+                 the largest stage (client team, 15 Dec 2026); the others are invisible and inert. */
+              data-off={ready && active !== i ? "" : undefined}
+              aria-hidden={ready && active !== i ? true : undefined}
+              inert={ready && active !== i}
               className={cn(
-                "flex flex-col items-center gap-3 rounded-xl bg-cream px-6 py-6 text-center md:px-10 md:py-7",
+                "flex flex-col items-center justify-center gap-3 rounded-xl bg-cream px-6 py-6 text-center md:px-10 md:py-7",
                 ready && "lc-panel [grid-area:1/1]",
                 !ready && "mb-4",
               )}

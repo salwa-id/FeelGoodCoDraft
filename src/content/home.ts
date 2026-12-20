@@ -4,6 +4,14 @@
  */
 
 export const hero = {
+  /* Photos behind the three scenes, shown at low opacity (Salwa, 20 Dec 2026).
+     TODO(client): a short background video for the first scene (MP4, ~10s, no sound); set
+     media.first.video and the photo becomes its poster. */
+  media: {
+    first: { src: "/images/brands/ramenara-hero.jpg", video: undefined as string | undefined },
+    green: { src: "/images/brands/manos-hero.jpg" },
+    sunny: { src: "/images/brands/zimari-hero.jpg" },
+  },
   /* Scene 2. Salwa's wording (13 Dec 2026), from Sourcebook 01. Who We Are */
   intro:
     "The Feelgood Company is a Bahrain-based hospitality and management consulting group. We create, operate and grow distinctive food, beverage and lifestyle concepts.",
@@ -17,7 +25,7 @@ export const hero = {
   },
 } as const;
 
-/* Brochure p3, Who we are: Company snapshot. Figures supplied by the client. */
+/* Brochure 2026 (Dec 15 edition) p3, Who we are: Company snapshot. Figures supplied by the client. */
 export type Stat = { value: number; suffix?: string; from?: number; label: string };
 
 export const whoWeAre = {
@@ -32,9 +40,9 @@ export const whoWeAre = {
   stats: [
     { value: 2024, from: 2000, label: "Year of re-organisation" },
     { value: 20, suffix: "+", label: "Years of founders’ market experience" },
-    { value: 4, label: "Hospitality brands in our portfolio" },
-    { value: 3, label: "New F&B concepts under development" },
-    { value: 15, suffix: "+", label: "Awards received for our brands" },
+    { value: 4, suffix: "+", label: "Portfolio F&B brands" },
+    { value: 15, suffix: "+", label: "Awards across our brands" },
+    { value: 3, suffix: "+", label: "New F&B concepts in development" },
   ] satisfies Stat[],
   recognition: {
     title: "Frequent recognition by industry and media publications",
@@ -54,15 +62,15 @@ export const philosophy = {
   ethos: {
     title: "Our ethos",
     body: [
-      "We believe that great hospitality is about more than good food or attractive spaces.",
-      "It is about creating experiences that feel good for customers and make commercial sense for the businesses behind them.",
+      "We believe great hospitality goes beyond good food and beautifully designed spaces. It is about how an experience makes people feel, what they remember and why they return.",
+      "We believe that creating meaningful customer experiences and building commercially successful businesses should go hand in hand.",
     ],
   },
   approach: {
     title: "Our approach",
     body: [
-      "We combine the creativity of hospitality with the discipline of business.",
-      "Whether we are developing a new concept, improving an existing business or bringing a temporary activation to life.",
+      "We bring together creative thinking, commercial understanding and hands-on execution, drawing on our experience as both hospitality operators and business advisors.",
+      "Whether we are creating a new concept, enhancing an existing business or bringing a temporary activation to life, we approach every project with the same balance of creativity, commercial discipline and operational practicality.",
     ],
   },
   /* Order matters: three circles, then the overlap in the middle. */
@@ -96,19 +104,23 @@ export const whatWeDo = {
   title: "Three business verticals",
   verticals: [
     {
-      title: "Brand ownership & development",
+      title: "Brand development & partnerships",
       body: "We create, own, license and develop hospitality brands, shaping their identity, guest experience and commercial model.",
       bar: "bg-terracotta",
+      text: "text-terracotta",
     },
     {
       title: "Bespoke hospitality solutions",
       body: "We provide tailored advisory and implementation support to F&B owners, investors and operators, adapting our approach to each client’s needs.",
       bar: "bg-sunny",
+      text: "text-sunny",
     },
     {
       title: "Outsourced management services",
       body: "We manage selected business functions and operational activities on behalf of clients under tailored management agreements.",
-      bar: "bg-green",
+      /* Green in the brochure; Charcoal here because the section is green (Salwa, 20 Dec 2026) */
+      bar: "bg-charcoal",
+      text: "text-charcoal",
     },
   ],
 };
@@ -117,7 +129,7 @@ export const whatWeDo = {
 export type Project = { id: string; name: string; body: string; image: string; imageAlt: string };
 
 export const projects = {
-  kicker: "Brand ownership & development",
+  kicker: "Brand development & partnerships",
   title: "Projects in development",
   status: "Currently seeking location in Bahrain",
   /* Built from the brochure's status line; no new facts */
@@ -159,7 +171,7 @@ export const lifecycle = {
       items: ["Fit-out design & support", "Operations mapping, development & implementation"],
     },
     {
-      title: "Team & customer experience",
+      title: "Team & experience",
       items: ["Human resources sourcing & development", "Culture & customer experience"],
     },
     {
@@ -176,19 +188,18 @@ export const lifecycle = {
 /* Brochure p12, Outsourced management services: Areas of focus */
 export const focus = {
   kicker: "Outsourced management services",
-  title: "Support tailored for each business",
-  label: "Areas of focus",
+  title: "Areas of focus",
   areas: [
     {
       title: "People",
       body: "Recruitment coordination, onboarding, training and people administration, according to the agreed mandate.",
     },
     {
-      title: "Finance and accounting",
+      title: "Finance & accounting",
       body: "Accounting support, budgeting, management reporting and financial controls, with responsibilities agreed with the client.",
     },
     {
-      title: "Marketing and communications",
+      title: "Marketing & communications",
       body: "Brand planning, campaign coordination, content and communications support aligned with the concept.",
     },
     {

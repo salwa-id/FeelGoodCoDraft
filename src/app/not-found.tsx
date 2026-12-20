@@ -12,11 +12,13 @@ export default function NotFound() {
           <p>The link may be old, or the address may have a typo.</p>
         </PageIntro>
         <div className="flex flex-wrap justify-center gap-3">
-          {mainNav.map((item, i) => (
-            <ButtonLink key={item.href} href={item.href} variant={i === 0 ? "primary" : "secondary"}>
-              {item.label === "Home" ? "Go to the home page" : `Go to ${item.label}`}
-            </ButtonLink>
-          ))}
+          {mainNav
+            .filter((item) => !item.children)
+            .map((item, i) => (
+              <ButtonLink key={item.href} href={item.href} variant={i === 0 ? "primary" : "secondary"}>
+                {item.label === "Home" ? "Go to the home page" : `Go to ${item.label}`}
+              </ButtonLink>
+            ))}
         </div>
       </div>
     </section>

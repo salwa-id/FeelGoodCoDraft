@@ -219,7 +219,7 @@ export function SelectField({
                   className={cn(
                     "flex max-w-none cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-sm transition-colors duration-150 ease-[var(--ease-out)]",
                     i === highlight && "bg-cream-deep",
-                    selected ? "font-bold text-green" : "text-charcoal",
+                    selected ? "font-bold text-charcoal" : "text-charcoal",
                   )}
                 >
                   {option.label}

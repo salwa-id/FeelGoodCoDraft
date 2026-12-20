@@ -47,21 +47,21 @@
    * Fluid sizes mix rem + vw so browser text-size settings and zoom still scale them
    * (WCAG 1.4.4). Ratio between min and max stays under 2.5x.
    */
-  --text-xs: 0.8125rem;
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.55;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.6;
   --text-base: 1rem;
   --text-base--line-height: 1.6;
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.55;
-  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --text-lead: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
   --text-lead--line-height: 1.55;
-  --text-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-h3: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
   --text-h3--line-height: 1.25;
-  --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-h2: clamp(1.875rem, 1.35rem + 2.4vw, 3.5rem);
   --text-h2--line-height: 1.1;
-  --text-h1: clamp(min(2.125rem, 10vw), 1.4rem + 2.6vw, 3.75rem);
+  --text-h1: clamp(min(2.5rem, 11vw), 1.5rem + 3.2vw, 4.5rem);
   --text-h1--line-height: 1.05;
   --text-display: clamp(min(2.5rem, 11vw), 1.4rem + 3.8vw, 4.75rem);
   --text-display--line-height: 1;
@@ -270,6 +270,28 @@
   pointer-events: none;
 }
 
+/* Each scene's background is now a photo, dimmed over black like the About banner (Salwa,
+   20 Dec 2026: photos replace the old colours). The photos live in the layers, so they rise
+   with the same curtain wipe as the colours did. */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--color-ink);
+}
+
+.hero-media img,
+.hero-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-media img,
+.hero-media video {
+  opacity: 0.42; /* dim enough for cream text over bright plates */
+}
+
 .hero-layer--green {
   background-color: var(--color-green);
 }
@@ -321,6 +343,7 @@
 }
 
 .hero-cue {
+  color: var(--color-cream);
   position: absolute;
   bottom: 1.5rem;
   left: 50%;
@@ -496,8 +519,8 @@
 
 .pinned[data-mode="pin"] .pinned-stage {
   position: sticky;
-  top: var(--header-h, 0px);
-  height: calc(100svh - var(--header-h, 0px));
+  top: 0; /* the header fades away while scrolling down */
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -534,11 +557,39 @@
   flex-direction: column;
 }
 
+.folio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .folio-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    column-gap: 3.5rem;
+  }
+}
+
+.pinned[data-mode="pin"] .folio-main {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 .pinned[data-mode="pin"] .folio-strip {
   flex: 1 1 0;
   height: auto;
   min-height: 9rem;
   max-height: 34rem;
+}
+
+@media (min-width: 64rem) {
+  .pinned[data-mode="pin"] .folio-strip {
+    height: 100%;
+    max-height: 36rem;
+  }
 }
 
 .folio-caption {
@@ -667,7 +718,7 @@
   transform: scale(0.66);
   opacity: 0.3;
   filter: blur(2px);
-  color: var(--color-green);
+  color: var(--focus-c, var(--color-green));
   transition:
     transform 1000ms var(--ease-glide),
     opacity 800ms var(--ease-glide),
@@ -679,18 +730,48 @@
   transform: none;
   opacity: 1;
   filter: none;
-  color: var(--color-headline);
 }
 
-/* ---------- Lifecycle: the chosen stage's list fades up ---------- */
-.lc-panel:not([hidden]) {
-  animation: fgc-caption 320ms var(--ease-out) both;
+/* ---------- Lifecycle: stages crossfade (Salwa, 20 Dec 2026: smoother, eased) ----------
+   Interruptible transitions instead of keyframes: the old stage fades out while the new one
+   fades and rises in just after it, then its items follow one by one. */
+.lc-panel {
+  transition:
+    opacity 420ms var(--ease-in-out) 120ms,
+    transform 520ms var(--ease-out) 120ms,
+    visibility 0s linear 0s;
 }
 
-/* Each item in the chosen stage rises in turn, 70ms apart */
-.lc-panel:not([hidden]) .lc-item {
-  animation: fgc-caption 360ms var(--ease-out) both;
-  animation-delay: calc(80ms + var(--i, 0) * 50ms);
+.lc-panel[data-off] {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  visibility: hidden;
+  transition:
+    opacity 260ms var(--ease-in-out),
+    transform 260ms var(--ease-in-out),
+    visibility 0s linear 260ms;
+}
+
+.lc-item {
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 480ms var(--ease-out);
+  transition-delay: calc(220ms + var(--i, 0) * 70ms);
+}
+
+.lc-panel[data-off] .lc-item {
+  opacity: 0;
+  transform: translateY(0.375rem);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-panel,
+  .lc-panel[data-off],
+  .lc-item {
+    transform: none !important;
+    transition-property: opacity, visibility;
+  }
 }
 
 /* Smooth jumps for in-page links, only when motion is welcome. data-scroll-behavior on <html>
@@ -895,10 +976,15 @@
    Content centres vertically; a section with more content simply grows. Pinned sections
    keep their own scroll height. */
 main > section:not(.hero, .marquee, [data-mode="pin"]) {
-  min-height: calc(100svh - var(--header-h, 4.5rem));
+  min-height: 100svh; /* the header fades away while scrolling, so sections get the whole screen */
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* The first section of a page still shares its screen with the header */
+main > section:first-child:not(.hero, [data-mode="pin"]) {
+  min-height: calc(100svh - var(--header-h, 4.5rem));
 }
 
 /* ---------- Brand page hero: one screen under the header ---------- */
@@ -943,7 +1029,7 @@ main > section:not(.hero, .marquee, [data-mode="pin"]) {
 }
 
 main > section#who {
-  min-height: calc(100svh - var(--header-h, 4.5rem) - var(--marquee-h, 8rem));
+  min-height: calc(100svh - var(--marquee-h, 8rem));
 }
 
 /* ---------- Enquiry form ---------- */
@@ -975,6 +1061,54 @@ main > section#who {
 .select-list[data-open] {
   opacity: 1;
   transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ---------- Header: fades away while scrolling down, back on the way up (client team, 15 Dec) ---------- */
+@media (min-height: 30rem) {
+  .site-header {
+    transition:
+      transform 320ms var(--ease-out),
+      opacity 240ms var(--ease-out);
+  }
+  .site-header[data-hidden] {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (min-height: 30rem) and (prefers-reduced-motion: reduce) {
+  .site-header[data-hidden] {
+    transform: none;
+    visibility: hidden;
+  }
+}
+
+/* Navigation menus (Brands, phone menu): a short fade and scale from the edge they open from */
+.nav-menu {
+  transition:
+    opacity 160ms var(--ease-out),
+    scale 160ms var(--ease-out),
+    visibility 0s linear 160ms;
+  opacity: 0;
+  scale: 0.97;
+  visibility: hidden;
+}
+.nav-menu[data-placement="below"] {
+  top: 100%;
+  transform-origin: top center;
+  padding-top: 0.25rem;
+}
+.nav-menu[data-placement="above"] {
+  bottom: 100%;
+  transform-origin: bottom center;
+  padding-bottom: 0.25rem;
+}
+.nav-menu[data-open] {
+  opacity: 1;
+  scale: 1;
   visibility: visible;
   transition-delay: 0s;
 }

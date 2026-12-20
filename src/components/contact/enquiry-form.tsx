@@ -166,7 +166,7 @@ export function EnquiryForm({ tone = "green" }: { tone?: "green" | "cream" }) {
             aria-describedby={cn("file-hint", described("file")) || undefined}
             className={cn(
               field,
-              "cursor-pointer py-2.5 text-sm file:mr-4 file:min-h-9 file:cursor-pointer file:rounded-sm file:border-0 file:bg-green file:px-3 file:text-sm file:font-bold file:text-cream",
+              "cursor-pointer py-2.5 text-sm file:mr-4 file:min-h-9 file:cursor-pointer file:rounded-sm file:border-0 file:bg-butter file:px-3 file:text-sm file:font-bold file:text-charcoal",
             )}
           />
         </Field>
@@ -229,7 +229,7 @@ export function EnquiryForm({ tone = "green" }: { tone?: "green" | "cream" }) {
           aria-disabled={pending}
           className={cn(
             "inline-flex min-h-12 items-center justify-center gap-3 rounded-md px-6 text-sm font-bold transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] disabled:cursor-wait",
-            onGreen ? "bg-cream text-green hover:bg-butter" : "bg-green text-cream hover:bg-green/90",
+            onGreen ? "bg-butter text-charcoal hover:bg-sunny" : "bg-green text-cream hover:bg-green/90",
           )}
         >
           {pending ? "Sending…" : "Send message"}

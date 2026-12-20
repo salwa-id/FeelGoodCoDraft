@@ -13,7 +13,7 @@ type Bubble = {
   alpha: number;
 };
 
-const CHARCOAL = "87, 83, 78";
+const BUBBLE = "246, 240, 232"; // Warm Cream: the bubbles now fall over a dark photo
 
 /*
  * Charcoal bubbles fall slowly once when the page opens, sway a little and fade out before the
@@ -88,7 +88,7 @@ export function FallingBubbles({ avoidSelector }: { avoidSelector: string }) {
         const fade = t < 0.12 ? t / 0.12 : t > 0.65 ? Math.max(0, 1 - (t - 0.65) / 0.35) : 1;
         ctx.beginPath();
         ctx.arc(x, y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${CHARCOAL}, ${b.alpha * fade})`;
+        ctx.fillStyle = `rgba(${BUBBLE}, ${b.alpha * fade})`;
         ctx.fill();
       }
       if (alive) frame = requestAnimationFrame(draw);

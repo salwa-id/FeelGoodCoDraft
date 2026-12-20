@@ -19,6 +19,10 @@ const columns: Record<number, string> = {
   5: "md:grid-cols-3",
 };
 
+/* Brochure p11 colours: terracotta, green, Sunny; green becomes Charcoal on this green section
+   (Salwa, 20 Dec 2026) */
+const tone = ["text-terracotta", "text-charcoal", "text-sunny"];
+
 export function Projects() {
   const items = projects.items.slice(0, 5);
 
@@ -53,15 +57,23 @@ export function Projects() {
               </div>
               <div className="flex flex-1 flex-col gap-2 px-3 pt-5 pb-3">
                 <p className="flex flex-wrap items-baseline gap-x-3">
-                  <span aria-hidden="true" className="text-sm font-black text-sunny tabular-nums">
+                  <span
+                    aria-hidden="true"
+                    className={cn("text-h3 font-bold tabular-nums", tone[i % tone.length])}
+                  >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-h3 font-bold text-green">{project.name}</span>
+                  <span className={cn("text-h3 font-bold", tone[i % tone.length])}>{project.name}</span>
                 </p>
-                <p className="mb-4 text-sm leading-relaxed">{project.body}</p>
+                <p className="text-sm leading-relaxed">{project.body}</p>
+                {/* Every card says why "Got one?" is asked (client team, 15 Dec 2026) */}
+                <p className="mt-auto flex items-center gap-2 pt-3 text-xs font-bold tracking-[0.04em] text-charcoal">
+                  <Pin />
+                  {projects.status}
+                </p>
                 <Link
                   href={`/contact?enquiry=location&about=${project.id}`}
-                  className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-green px-5 text-sm font-bold text-cream transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-green/90 active:scale-[0.97]"
+                  className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-sage px-5 text-sm font-bold text-ink transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-sage/80 active:scale-[0.97]"
                 >
                   {projects.cta}
                   <span className="sr-only"> Tell us about a location for {project.name}</span>
@@ -71,13 +83,6 @@ export function Projects() {
             </li>
           ))}
         </ol>
-        <p
-          className="mt-8 flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-cream"
-          data-reveal
-        >
-          <Pin />
-          {projects.status}
-        </p>
       </div>
     </section>
   );

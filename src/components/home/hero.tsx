@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/logo";
 import { hero } from "@/content/home";
@@ -80,14 +81,40 @@ export function Hero({ nextId }: { nextId: string }) {
         <style>{`.hero{height:auto}.hero-stage{position:static;height:auto}.hero-layer,.hero-cue{display:none}.hero-scene{position:relative;opacity:1;transform:none;filter:none;visibility:visible;padding-block:4rem}.hero-scene--green{background:var(--color-green)}.hero-scene--sunny{background:var(--color-sunny)}`}</style>
       </noscript>
       <div ref={stageRef} className="hero-stage">
+        {/* Scene one: a dimmed photo (a video once the client sends one) behind the logo, which
+            is Warm Cream here, an approved pairing on dark (Brand Guidelines §6) */}
+        <div aria-hidden="true" className="hero-media hero-media--first">
+          {hero.media.first.video ? (
+            <video
+              src={hero.media.first.video}
+              poster={hero.media.first.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          ) : (
+            <Image src={hero.media.first.src} alt="" fill priority sizes="100vw" />
+          )}
+        </div>
         <FallingBubbles avoidSelector="[data-hero-logo]" />
-        {/* Colour layers wipe in from below as the scenes change: green, then Sunny */}
-        <span aria-hidden="true" className="hero-layer hero-layer--green" />
-        <span aria-hidden="true" className="hero-layer hero-layer--sunny" />
+        {/* Colour layers wipe in from below as the scenes change: green, then Sunny, each with
+            its own faded photo */}
+        <span aria-hidden="true" className="hero-layer hero-layer--green">
+          <span className="hero-media">
+            <Image src={hero.media.green.src} alt="" fill loading="eager" sizes="100vw" />
+          </span>
+        </span>
+        <span aria-hidden="true" className="hero-layer hero-layer--sunny">
+          <span className="hero-media">
+            <Image src={hero.media.sunny.src} alt="" fill loading="eager" sizes="100vw" />
+          </span>
+        </span>
 
         <div className="hero-scene hero-scene--first" data-scene-index="0">
           <h1 id="hero-title" data-hero-logo>
-            <Logo className="hero-logo text-ink" label="The Feelgood Company" />
+            <Logo className="hero-logo text-cream" label="The Feelgood Company" />
           </h1>
           <a href={`#${nextId}`} className="hero-cue">
             <span>Scroll</span>

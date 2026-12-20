@@ -7,12 +7,23 @@ import { focus } from "@/content/home";
 
 /*
  * Brochure p12, Areas of focus, after the code reference Salwa sent: the titles turn like a
- * wheel as you scroll; the one in focus grows, sharpens and turns Sunny, and its description
+ * wheel as you scroll; the one in focus grows and sharpens, and its description
  * slides in beside it with a soft blur. CSS transitions do the motion (interruptible, off the
  * main thread); scroll only flips data attributes.
  * The pinned version is hidden from screen readers, who get the plain list instead. That list is
  * also what shows without JavaScript, with reduced motion and on short screens.
  */
+/* Each title in its own secondary colour instead of Sunny (client team, 15 Dec 2026). There are
+   three secondaries for four areas, so the fourth takes Heritage Green. */
+const TITLE_COLOURS = [
+  "var(--color-terracotta)",
+  "var(--color-sage)",
+  "var(--color-butter)",
+  "var(--color-green)",
+];
+const titleColour = (i: number) =>
+  ({ "--focus-c": TITLE_COLOURS[i % TITLE_COLOURS.length] }) as React.CSSProperties;
+
 export function FocusAreas() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -47,7 +58,6 @@ export function FocusAreas() {
           <SectionHeading kicker={focus.kicker} id="focus-title">
             {focus.title}
           </SectionHeading>
-          <h3 className="mt-6 text-xs font-bold tracking-[0.06em] text-charcoal">{focus.label}</h3>
 
           {/* Static list: screen readers always; everyone when not pinned */}
           <ol className="static-only mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -58,7 +68,10 @@ export function FocusAreas() {
                 style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
                 className="flex flex-col gap-2 rounded-lg bg-cream-deep p-6 text-charcoal"
               >
-                <h4 className="flex items-baseline gap-4 text-h3 font-bold text-green">
+                <h4
+                  className="flex items-baseline gap-4 text-h3 font-bold text-[var(--focus-c)]"
+                  style={titleColour(i)}
+                >
                   <span aria-hidden="true" className="text-sm tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -87,6 +100,7 @@ export function FocusAreas() {
                       key={area.title}
                       data-focus-title
                       data-state={i === 0 ? "active" : "after"}
+                      style={titleColour(i)}
                       className="focus-title max-w-none text-[clamp(1.375rem,1rem+1.6vw,2.375rem)] leading-[1.1] font-bold"
                     >
                       {area.title}
