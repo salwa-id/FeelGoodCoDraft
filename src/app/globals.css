@@ -1390,10 +1390,13 @@ html:has(.site-menu[open]) {
 /* ---------- Brand overview photos, fanned like cards (Salwa, 27 Dec 2026) ----------
    --d is a photo's place in the pile: 0 in front, 1 just behind, and so on. Each one further
    back sits a little to the right, turned a little more, smaller and darker. */
+/* The whole fan spreads the same amount however many photos there are (--n), so it never
+   reaches past the content margin */
 .photo-card {
+  --t: calc(var(--d) / max(var(--n) - 1, 1));
   transform-origin: 20% 100%;
-  transform: translateX(calc(var(--d) * 11%)) rotate(calc(var(--d) * 5deg)) scale(calc(1 - var(--d) * 0.05));
-  filter: brightness(calc(1 - var(--d) * 0.12));
+  transform: translateX(calc(var(--t) * 18%)) rotate(calc(var(--t) * 9deg)) scale(calc(1 - var(--t) * 0.1));
+  filter: brightness(calc(1 - var(--t) * 0.3));
   transition:
     transform 700ms var(--ease-in-out),
     filter 500ms var(--ease-in-out);
@@ -1403,8 +1406,8 @@ html:has(.site-menu[open]) {
 }
 @media (hover: hover) and (pointer: fine) {
   .photo-card:not([aria-pressed="true"]):hover {
-    transform: translateX(calc(var(--d) * 11% + 4%)) rotate(calc(var(--d) * 5deg + 2deg))
-      scale(calc(1 - var(--d) * 0.05));
+    transform: translateX(calc(var(--t) * 18% + 3%)) rotate(calc(var(--t) * 9deg + 1.5deg))
+      scale(calc(1 - var(--t) * 0.1));
     filter: brightness(1);
   }
 }

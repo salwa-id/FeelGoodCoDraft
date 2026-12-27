@@ -7,10 +7,10 @@ export const hero = {
   /* Scene 1: the restaurant photos crossfade behind the logo (Salwa, 22 Dec 2026).
      TODO(client): full-resolution originals; Manos and Zimari are two photos side by side. */
   slides: [
-    "/images/brands/ramenara-hero.jpg",
-    "/images/brands/manos-hero.jpg",
-    "/images/brands/zimari-hero.jpg",
-    "/images/brands/florencia-hero.jpg",
+    "/images/brands/ramenara-hero-hd.jpg",
+    "/images/brands/manos-hero-hd.jpg",
+    "/images/brands/zimari-hero-hd.jpg",
+    "/images/brands/florencia-hero-hd.jpg",
   ],
   /* Under the logo (client meeting, 22 Dec 2026). Brochure 2026 p3, Who we are: Company snapshot */
   intro:
@@ -139,21 +139,21 @@ export const projects = {
       id: "umbrella",
       name: "Project Umbrella",
       body: "A Mediterranean upper casual dining concept inspired by fresh ingredients, generous hospitality and a shared table.",
-      image: "/images/projects/umbrella.jpg",
+      image: "/images/projects/umbrella-hd.jpg",
       imageAlt: "A table of Mediterranean sharing plates seen from above",
     },
     {
       id: "wisdom",
       name: "Project Wisdom",
       body: "A casual, guilt-free food concept combining balanced nutrition, convenience and enjoyable everyday meals.",
-      image: "/images/projects/wisdom.jpg",
+      image: "/images/projects/wisdom-hd.jpg",
       imageAlt: "A colourful grain bowl topped with sliced steak and fresh greens",
     },
     {
       id: "speed",
       name: "Project Speed",
       body: "A Chinese-American takeaway concept focused on familiar dishes, convenience and much-loved efficient service.",
-      image: "/images/projects/speed.jpg",
+      image: "/images/projects/speed-hd.jpg",
       imageAlt: "Open takeaway boxes of noodles and stir-fry with chopsticks",
     },
   ] satisfies Project[],

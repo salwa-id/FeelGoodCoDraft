@@ -168,7 +168,7 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
             className="mx-auto grid w-full max-w-[34rem] grid-cols-2 gap-4"
             aria-label={`${brand.name} photographs`}
           >
-            {brand.gallery.map((photo, i) => (
+            {brand.gallery.slice(0, 2).map((photo, i) => (
               <li
                 key={photo.src}
                 data-reveal="pop"

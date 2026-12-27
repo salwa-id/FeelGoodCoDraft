@@ -43,7 +43,7 @@ export const awards: Award[] = [
     publication: "Publication name",
     date: "2026-06-01",
     excerpt: "A short note on the award, the category and what it recognised. Supplied by the client.",
-    image: { src: "/images/brands/manos-cover.jpg", alt: "" },
+    image: { src: "/images/brands/manos-cover-hd.jpg", alt: "" },
     placeholder: true,
   },
   {
@@ -53,7 +53,7 @@ export const awards: Award[] = [
     publication: "Publication name",
     date: "2026-02-01",
     excerpt: "A short note on the award, the category and what it recognised. Supplied by the client.",
-    image: { src: "/images/brands/florencia-cover.jpg", alt: "" },
+    image: { src: "/images/brands/florencia-cover-hd.jpg", alt: "" },
     placeholder: true,
   },
   {
@@ -63,7 +63,7 @@ export const awards: Award[] = [
     publication: "Publication name",
     date: "2025-10-01",
     excerpt: "A short note on the award, the category and what it recognised. Supplied by the client.",
-    image: { src: "/images/brands/zimari-cover.jpg", alt: "" },
+    image: { src: "/images/brands/zimari-cover-hd.jpg", alt: "" },
     placeholder: true,
   },
 ];

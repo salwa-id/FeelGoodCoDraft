@@ -18,7 +18,7 @@ export function PhotoStack({ photos, name }: { photos: Photo[]; name: string }) 
     <div
       role="group"
       aria-label={`${name} photographs`}
-      className="photo-stack relative mx-auto aspect-[4/5] w-[min(78%,24rem)] lg:mx-0 lg:max-h-[66svh] lg:justify-self-center"
+      className="photo-stack relative mr-[24%] ml-auto aspect-[4/5] w-[min(72%,24rem)] lg:max-h-[66svh] lg:justify-self-end"
       data-reveal="pop"
     >
       {photos.map((photo, i) => {
@@ -32,7 +32,9 @@ export function PhotoStack({ photos, name }: { photos: Photo[]; name: string }) 
             aria-pressed={front}
             aria-label={front ? photo.alt : `Bring to the front: ${photo.alt}`}
             className="photo-card absolute inset-0 overflow-hidden rounded-lg bg-cream"
-            style={{ "--d": depth, zIndex: photos.length - depth } as React.CSSProperties}
+            style={
+              { "--d": depth, "--n": photos.length, zIndex: photos.length - depth } as React.CSSProperties
+            }
           >
             <Image
               src={photo.src}
