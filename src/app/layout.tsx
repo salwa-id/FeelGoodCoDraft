@@ -4,6 +4,8 @@ import { preload } from "react-dom";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { RevealObserver } from "@/components/motion/reveal-observer";
+import { SectionStack } from "@/components/motion/section-stack";
+import { ContactNudge } from "@/components/system/contact-nudge";
 import { AnalyticsConsent } from "@/components/system/consent";
 import { OfflineBanner } from "@/components/system/offline-banner";
 import { ServiceWorker } from "@/components/system/service-worker";
@@ -32,7 +34,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover", // lets env(safe-area-inset-*) work around notches in landscape
   interactiveWidget: "resizes-content",
-  themeColor: "#f4a62a", // matches the Sunny header under the status bar
+  themeColor: "#eee5d8", // the cream-deep page background under the status bar
   colorScheme: "light",
 };
 
@@ -90,6 +92,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ServiceWorker />
         <SiteLoader />
         <RevealObserver />
+        <SectionStack />
+        <ContactNudge />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c") }}

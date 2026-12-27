@@ -12,7 +12,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <section className="section-y page-x">
+    <section className="page-x section-y">
       <div className="page-width flex flex-col items-center gap-8">
         <PageIntro title="Something went wrong">
           <p>This part of the page didn’t load. Trying again usually fixes it.</p>

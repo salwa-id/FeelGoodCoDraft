@@ -2,34 +2,48 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { HeaderMeasure } from "@/components/layout/header-measure";
 import { HeaderShell } from "@/components/layout/header-shell";
-import { MobileMenu } from "@/components/layout/mobile-menu";
-import { NavLinks } from "@/components/layout/nav-links";
+import { SiteMenu } from "@/components/layout/site-menu";
 import { mainNav } from "@/content/site";
 
 /*
- * Header from the mockup (Salwa, 13 Dec 2026): Sunny, black logo on the left, navigation centred.
- * On phones the links move into a Menu on the right. Sticky only on screens tall enough, and it
- * fades away while scrolling down (HeaderShell).
+ * See-through header (Salwa, 27 Dec 2026): the logo on the left, a contact icon and the menu
+ * icon on the right, with no background behind any of them. On wide screens it stays in place
+ * and sits in the page's side gutters, clear of the content (as on alghalia.com). On phones and
+ * tablets, where there is no gutter, it slides away while scrolling down and returns on the way
+ * up. The logo and icons turn Warm Cream over photos and green (HeaderShell).
  */
 export function SiteHeader() {
   return (
-    <HeaderShell className="site-header relative z-40 bg-sunny page-x pt-[env(safe-area-inset-top,0px)] text-ink [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:top-0">
-      <div className="page-width grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 md:min-h-20 md:grid-cols-[1fr_auto_1fr]">
+    <HeaderShell className="site-header fixed inset-x-0 top-0 z-40 edge-x pt-[env(safe-area-inset-top,0px)]">
+      <div className="flex min-h-18 items-center justify-between gap-4 md:min-h-22">
         <Link
           href="/"
           aria-label="The Feelgood Co., home"
           className="inline-flex min-h-11 w-fit items-center rounded-sm"
         >
-          <Logo className="w-[4.5rem] text-ink md:w-[5.75rem]" label="" />
+          <Logo className="header-logo w-[4.25rem] md:w-[5.25rem]" label="" />
         </Link>
-        <nav aria-label="Main" className="hidden justify-self-end sm:block md:justify-self-center">
-          <NavLinks
-            items={mainNav}
-            className="flex flex-wrap justify-end gap-x-5 md:justify-center md:gap-x-8"
-          />
-        </nav>
-        <div className="justify-self-end sm:hidden">
-          <MobileMenu items={mainNav} />
+        <div className="flex items-center gap-1">
+          <Link href="/contact" aria-label="Contact us" title="Contact us" className="header-icon group">
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="2.75" y="5" width="18.5" height="14" rx="2.5" />
+              <path
+                d="M3.5 6.5l8.5 6.25 8.5-6.25"
+                className="origin-center transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-y-[1px]"
+              />
+            </svg>
+          </Link>
+          <SiteMenu items={mainNav} />
         </div>
       </div>
       <HeaderMeasure />

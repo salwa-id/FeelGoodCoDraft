@@ -72,10 +72,10 @@ const sections: Array<{ title: string; body: string[] }> = [
 
 export default function PrivacyPage() {
   return (
-    <article className="section-y page-x">
+    <article className="page-x section-y">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-12">
         <header className="flex flex-col gap-4">
-          <h1 className="text-h1 font-black text-headline">Privacy policy</h1>
+          <h1 className="text-title font-black text-headline">Privacy policy</h1>
           <p className="text-sm">Last updated {updated}</p>
         </header>
         <div className="flex flex-col gap-10">
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               key={section.title}
               className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,18rem)_1fr] md:items-baseline md:gap-12"
             >
-              <h2 className="text-h3 font-bold text-headline">{section.title}</h2>
+              <h2 className="text-h3 font-black text-charcoal">{section.title}</h2>
               <div className="flex flex-col gap-3 text-sm">
                 {section.body.map((p) => (
                   <p key={p}>{p}</p>

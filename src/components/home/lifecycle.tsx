@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
  * the visitor sees how far along the journey it sits. The chosen stage opens in a panel below:
  * its name large on one side, what it covers on the other, and a button to the next stage.
  * Before JavaScript loads (or without it) every stage's panel is shown, one under the other.
+ * Brought back as it was at Salwa's request (27 Dec 2026), without the panel's background.
  */
 export function Lifecycle() {
   const [active, setActive] = useState(0);
@@ -25,9 +26,9 @@ export function Lifecycle() {
   const span = 100 - 100 / n; // the line runs between the first and last circle centres
 
   return (
-    <section id="lifecycle" aria-labelledby="lifecycle-title" className="bg-cream-deep section-y page-x">
+    <section id="lifecycle" aria-labelledby="lifecycle-title" className="bg-cream-deep page-x section-y">
       <div className="page-width">
-        <SectionHeading kicker={lifecycle.kicker} id="lifecycle-title" align="center">
+        <SectionHeading kicker={lifecycle.kicker} id="lifecycle-title" align="center" long>
           {lifecycle.title}
         </SectionHeading>
 
@@ -110,7 +111,7 @@ export function Lifecycle() {
               aria-hidden={ready && active !== i ? true : undefined}
               inert={ready && active !== i}
               className={cn(
-                "flex flex-col items-center justify-center gap-3 rounded-xl bg-cream px-6 py-6 text-center md:px-10 md:py-7",
+                "flex flex-col items-center justify-center gap-3 px-6 py-6 text-center md:px-10 md:py-7",
                 ready && "lc-panel [grid-area:1/1]",
                 !ready && "mb-4",
               )}
@@ -118,7 +119,7 @@ export function Lifecycle() {
               <p className="text-xs font-bold tracking-[0.06em] text-charcoal">
                 Stage {String(i + 1).padStart(2, "0")} of {String(n).padStart(2, "0")}
               </p>
-              <h3 className="text-h3 font-bold text-green">{stage.title}</h3>
+              <h3 className="text-h3 font-black text-green">{stage.title}</h3>
               <span aria-hidden="true" className="h-0.5 w-10 bg-sunny" />
               <ul className="mt-1 flex flex-col items-start gap-2.5">
                 {stage.items.map((item, j) => (

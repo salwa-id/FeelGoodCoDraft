@@ -14,7 +14,7 @@ export type Brand = {
   slug: string;
   name: string;
   tagline: string;
-  /* One or two lines for the home page portfolio */
+  /* The first sentence of the brochure case study, for the home page portfolio */
   summary: string;
   overview: string[];
   role: string[];
@@ -25,6 +25,9 @@ export type Brand = {
   video?: string;
   website?: string;
   reservations?: string;
+  /* Instagram username, without the @ (client meeting, 22 Dec 2026). Found on press listings,
+     not yet confirmed by the client. TODO(client): confirm, and Zimari's. */
+  instagram?: string;
 };
 
 export const brandsSection = {
@@ -36,9 +39,10 @@ export const brands: Brand[] = [
   {
     slug: "ramenara",
     name: "Ramenara",
+    instagram: "ramenara_official",
     tagline: "Ramen & beyond",
     summary:
-      "A cult favourite in Bahrain’s dining scene, bringing a creative take on ramen and Asian-influenced cuisine.",
+      "A cult favorite in Bahrain’s dining scene, Ramenara brings a creative take on ramen and Asian-influenced cuisine.",
     overview: [
       "A cult favorite in Bahrain’s dining scene, Ramenara brings a creative take on ramen and Asian-influenced cuisine. Known for bold flavors, rich broths, house-made noodles and flavor-packed small plates, the concept blends familiar favorites with modern creativity, with each dish drawing inspiration from the founders’ culinary journey and love for food.",
       "Rooted in Ramenara’s feelgood ethos.",
@@ -77,9 +81,10 @@ export const brands: Brand[] = [
   {
     slug: "florencia",
     name: "Florencia",
+    instagram: "florenciaicecreambh",
     tagline: "Artisanal gelato",
     summary:
-      "A Bahrain-based artisanal gelato brand built around handcrafted products, distinctive flavours and a passion for the craft.",
+      "Florencia is a Bahrain-based artisanal gelato brand built around handcrafted products, distinctive flavours and a passion for the craft.",
     overview: [
       "Florencia is a Bahrain-based artisanal gelato brand built around handcrafted products, distinctive flavours and a passion for the craft. Its founder combines quality natural ingredients with creativity and a deeply personal approach to gelato making.",
       "Through its retail presence and multiple sales channels, Florencia brings its distinctive approach to artisanal gelato to a growing audience.",
@@ -118,9 +123,10 @@ export const brands: Brand[] = [
   {
     slug: "manos",
     name: "Manos",
+    instagram: "manos.bh",
     tagline: "A family bistro since 2003",
     summary:
-      "Greek and Mediterranean hospitality in a relaxed family-bistro setting, welcoming guests since 2003.",
+      "Founded by Manos and Rena Babiolakis in Bahrain in 2003, Manos brings Greek and Mediterranean hospitality to a relaxed family bistro setting.",
     overview: [
       "Founded by Manos and Rena Babiolakis in Bahrain in 2003, Manos brings Greek and Mediterranean hospitality to a relaxed family bistro setting, inspired by family recipes and a longstanding tradition of bringing people together around the table.",
       "Its offering combines Mediterranean dishes, steaks and food made for sharing, with an emphasis on generous hospitality and a genuine sense of belonging.",
@@ -162,7 +168,7 @@ export const brands: Brand[] = [
     name: "Zimari",
     tagline: "Greek baking, rooted in family",
     summary:
-      "A Greek bakery inspired by three generations of family recipes and the Manos family’s culinary heritage.",
+      "Zimari, meaning ‘dough’ in Greek, is a Greek bakery concept in Bahrain inspired by three generations of family recipes and the Manos family’s culinary heritage.",
     overview: [
       "Zimari, meaning ‘dough’ in Greek, is a Greek bakery concept in Bahrain inspired by three generations of family recipes and the Manos family’s culinary heritage.",
       "Offering a selection of traditional Greek sweet and savoury baked goods, Zimari brings the authentic flavours, traditions and warmth of Greek home baking to Bahrain.",

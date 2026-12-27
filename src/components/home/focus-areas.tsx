@@ -47,12 +47,12 @@ export function FocusAreas() {
       ref={sectionRef}
       id="focus"
       aria-labelledby="focus-title"
-      className="pinned bg-cream page-x text-charcoal"
+      className="pinned bg-cream-deep page-x text-charcoal"
       style={{ "--steps": focus.areas.length } as React.CSSProperties}
     >
       <div
         ref={stageRef}
-        className="pinned-stage pt-[clamp(3rem,2rem+3vw,6rem)] pb-[clamp(4rem,3rem+4vw,8rem)]"
+        className="pinned-stage focus-stage pt-[calc(var(--top-clear)+1rem)] pb-[clamp(3rem,2rem+3vw,6rem)]"
       >
         <div className="page-width">
           <SectionHeading kicker={focus.kicker} id="focus-title">
@@ -60,24 +60,29 @@ export function FocusAreas() {
           </SectionHeading>
 
           {/* Static list: screen readers always; everyone when not pinned */}
-          <ol className="static-only mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <ol className="static-only mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
             {focus.areas.map((area, i) => (
               <li
                 key={area.title}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-                className="flex flex-col gap-2 rounded-lg bg-cream-deep p-6 text-charcoal"
+                data-reveal="pop"
+                style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
+                className="flex max-w-none flex-col gap-2 border-t border-sage py-6 text-charcoal"
               >
-                <h4
-                  className="flex items-baseline gap-4 text-h3 font-bold text-[var(--focus-c)]"
+                <h3
+                  className="flex items-baseline gap-4 text-h3 font-black text-charcoal"
                   style={titleColour(i)}
                 >
                   <span aria-hidden="true" className="text-sm tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {area.title}
-                </h4>
-                <p className="text-sm">{area.body}</p>
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="order-first mb-2 block h-1 w-8 bg-[var(--focus-c)]"
+                  style={titleColour(i)}
+                />
+                <p className="text-[0.9375rem] leading-relaxed">{area.body}</p>
               </li>
             ))}
           </ol>
@@ -85,7 +90,7 @@ export function FocusAreas() {
           <ol className="pin-only sr-only">
             {focus.areas.map((area) => (
               <li key={area.title}>
-                <h4>{area.title}</h4>
+                <h3>{area.title}</h3>
                 <p>{area.body}</p>
               </li>
             ))}
@@ -101,7 +106,7 @@ export function FocusAreas() {
                       data-focus-title
                       data-state={i === 0 ? "active" : "after"}
                       style={titleColour(i)}
-                      className="focus-title max-w-none text-[clamp(1.375rem,1rem+1.6vw,2.375rem)] leading-[1.1] font-bold"
+                      className="focus-title max-w-none text-[clamp(1.375rem,1rem+1.6vw,2.375rem)] leading-[1.1] font-black"
                     >
                       {area.title}
                     </p>
@@ -121,7 +126,7 @@ export function FocusAreas() {
                 ))}
               </div>
             </div>
-            <p className="mt-4 max-w-none text-right text-xs font-bold tracking-[0.1em] text-green tabular-nums">
+            <p className="mt-4 max-w-none text-right text-xs font-bold tracking-[0.1em] text-charcoal tabular-nums">
               <span ref={counterRef}>01</span> / {total}
             </p>
           </div>

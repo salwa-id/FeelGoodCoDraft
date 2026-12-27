@@ -22,9 +22,9 @@ export const enquiryTopics = [
 ];
 
 export const contact = {
-  kicker: "Get in touch",
-  title: "Work with us",
-  lead: "Tell us a little about yourself and what you have in mind.",
+  /* Brochure 2026 p23, Contact (only brochure wording, client meeting 22 Dec 2026) */
+  title: "Contact",
+  lead: "For business enquiries, partnerships, collaborations and media enquiries, please contact:",
   description:
     "Contact The Feelgood Company about partnerships, collaborations, careers or a location for one of our projects in development.",
   maxFileMb: 5,

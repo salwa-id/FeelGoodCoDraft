@@ -16,11 +16,12 @@ export function PageIntro({
   return (
     <div className="flex flex-col items-center gap-5 text-center">
       <Heading
-        className={Heading === "h1" ? "text-h1 font-black text-headline" : "text-h2 font-bold text-headline"}
+        className={
+          Heading === "h1" ? "text-title font-black text-headline" : "text-h2 font-black text-headline"
+        }
       >
         {title}
       </Heading>
-      <span aria-hidden="true" className="h-0.5 w-12 bg-sunny" />
       {children ? (
         <div className="flex max-w-[60ch] flex-col items-center gap-4 text-base">{children}</div>
       ) : null}

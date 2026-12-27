@@ -4,23 +4,24 @@
  */
 
 export const hero = {
-  /* Photos behind the three scenes, shown at low opacity (Salwa, 20 Dec 2026).
-     TODO(client): a short background video for the first scene (MP4, ~10s, no sound); set
-     media.first.video and the photo becomes its poster. */
-  media: {
-    first: { src: "/images/brands/ramenara-hero.jpg", video: undefined as string | undefined },
-    green: { src: "/images/brands/manos-hero.jpg" },
-    sunny: { src: "/images/brands/zimari-hero.jpg" },
-  },
-  /* Scene 2. Salwa's wording (13 Dec 2026), from Sourcebook 01. Who We Are */
+  /* Scene 1: the restaurant photos crossfade behind the logo (Salwa, 22 Dec 2026).
+     TODO(client): full-resolution originals; Manos and Zimari are two photos side by side. */
+  slides: [
+    "/images/brands/ramenara-hero.jpg",
+    "/images/brands/manos-hero.jpg",
+    "/images/brands/zimari-hero.jpg",
+    "/images/brands/florencia-hero.jpg",
+  ],
+  /* Under the logo (client meeting, 22 Dec 2026). Brochure 2026 p3, Who we are: Company snapshot */
   intro:
-    "The Feelgood Company is a Bahrain-based hospitality and management consulting group. We create, operate and grow distinctive food, beverage and lifestyle concepts.",
-  /* Scene 3. Salwa's wording (13 Dec 2026), from brochure p4 */
+    "An integrated hospitality group: owner & developer of brands, provider of bespoke hospitality solutions and outsourced management services.",
+  /* Scene 2. Brochure 2026 (15 Dec edition) p4, Our ethos (Salwa, 27 Dec 2026: brochure
+     wording only; the earlier lines came from the older December edition). */
   philosophy: {
     title: "Our philosophy",
     body: [
-      "The creativity of hospitality, with the discipline of business.",
-      "Experiences that feel good for customers and make commercial sense for the business behind them.",
+      "We believe great hospitality goes beyond good food and beautifully designed spaces.",
+      "It is about how an experience makes people feel, what they remember and why they return.",
     ],
   },
 } as const;
@@ -29,13 +30,10 @@ export const hero = {
 export type Stat = { value: number; suffix?: string; from?: number; label: string };
 
 export const whoWeAre = {
+  kicker: "Company snapshot",
   title: "Who we are",
-  /* Brochure p3 statement, then Sourcebook 01. Who We Are, as in the mockup */
-  body: [
-    "An integrated hospitality group: owner and developer of brands, provider of bespoke hospitality solutions and outsourced management services.",
-    "We bring together creative thinking, commercial understanding and hands-on operational expertise to help hospitality businesses move from an initial idea to a successful, sustainable operation.",
-    "Whether we are developing a new concept, improving an existing business or bringing a temporary activation to life, our approach remains practical, collaborative and focused on execution.",
-  ],
+  /* The brochure's snapshot statement now sits in the hero, under the logo (22 Dec 2026). The
+     Sourcebook paragraphs that were here are gone: only brochure wording (client, 22 Dec 2026). */
   more: { label: "More about us", href: "/about" },
   stats: [
     { value: 2024, from: 2000, label: "Year of re-organisation" },
@@ -55,7 +53,7 @@ export const whoWeAre = {
   },
 };
 
-/* Brochure p4, Our philosophy. Venn descriptions from Sourcebook, How we work (four principles). */
+/* Brochure p4, Our philosophy */
 export const philosophy = {
   kicker: "Our philosophy",
   title: "Built to be felt",
@@ -73,7 +71,8 @@ export const philosophy = {
       "Whether we are creating a new concept, enhancing an existing business or bringing a temporary activation to life, we approach every project with the same balance of creativity, commercial discipline and operational practicality.",
     ],
   },
-  /* Order matters: three circles, then the overlap in the middle. */
+  /* Order matters: three circles, then the overlap in the middle. Labels from the brochure;
+     the explanations are from the Sourcebook, brought back at Salwa's request (27 Dec 2026). */
   venn: [
     {
       id: "creative",
@@ -98,43 +97,43 @@ export const philosophy = {
   ],
 };
 
-/* Brochure p8, What we do: Three business verticals */
+/* Brochure p9, What we do: Three business verticals. Dash colours follow the brochure, with no
+   Sunny or green on the green section (client meeting, 22 Dec 2026). */
 export const whatWeDo = {
   kicker: "What we do",
   title: "Three business verticals",
+  /* A call to action for the verticals (client meeting, 22 Dec 2026) */
+  cta: { label: "Explore our services", href: "/services" },
   verticals: [
     {
       title: "Brand development & partnerships",
       body: "We create, own, license and develop hospitality brands, shaping their identity, guest experience and commercial model.",
       bar: "bg-terracotta",
-      text: "text-terracotta",
+      anchor: "brands",
     },
     {
       title: "Bespoke hospitality solutions",
       body: "We provide tailored advisory and implementation support to F&B owners, investors and operators, adapting our approach to each client’s needs.",
-      bar: "bg-sunny",
-      text: "text-sunny",
+      bar: "bg-butter",
+      anchor: "lifecycle",
     },
     {
       title: "Outsourced management services",
       body: "We manage selected business functions and operational activities on behalf of clients under tailored management agreements.",
-      /* Green in the brochure; Charcoal here because the section is green (Salwa, 20 Dec 2026) */
-      bar: "bg-charcoal",
-      text: "text-charcoal",
+      bar: "bg-sage",
+      anchor: "focus",
     },
   ],
 };
 
-/* Brochure p10, Projects in development. The layout handles one to five projects. */
+/* Brochure p11, Projects in development. The layout handles one to five projects. */
 export type Project = { id: string; name: string; body: string; image: string; imageAlt: string };
 
 export const projects = {
   kicker: "Brand development & partnerships",
   title: "Projects in development",
-  status: "Currently seeking location in Bahrain",
-  /* Built from the brochure's status line; no new facts */
-  lead: "New concepts from the group, each looking for the right home in Bahrain. If you have a site in mind, we would like to hear about it.",
-  cta: "Got one?",
+  /* One invitation under the projects (Salwa's wording, client meeting 22 Dec 2026) */
+  cta: { question: "Interested in partnering?", label: "Contact us", href: "/contact?enquiry=partnership" },
   items: [
     {
       id: "umbrella",
@@ -206,38 +205,5 @@ export const focus = {
       title: "Operations",
       body: "Operating procedures, service standards, supplier coordination and performance reviews within the contracted scope.",
     },
-  ],
-};
-
-/* Sourcebook, 09. Our Vision and 10. The Feelgood Philosophy (end of Home, as in the mockup) */
-export const vision = {
-  title: "Our vision",
-  body: [
-    "Our ambition is to develop, support and grow hospitality businesses that combine memorable experiences with strong operational and commercial foundations.",
-    "We want to be recognised as a trusted partner for hospitality entrepreneurs, operators and investors who value both creative thinking and practical execution.",
-    "By combining our experience across brands, operations, food and beverage, marketing and corporate development, we aim to create businesses that customers enjoy and teams are proud to operate.",
-  ],
-};
-
-export const feelgoodPhilosophy = {
-  title: "The Feelgood philosophy",
-  intro: "We believe the best hospitality businesses bring together three things:",
-  points: [
-    {
-      term: "A compelling idea.",
-      body: "A concept that has a reason to exist and gives people a reason to visit.",
-    },
-    {
-      term: "Great execution.",
-      body: "The people, products, systems and service standards that make the experience work.",
-    },
-    {
-      term: "A sustainable business.",
-      body: "The commercial discipline required to operate, adapt and grow.",
-    },
-  ],
-  outro: [
-    "When these elements work together, good concepts become great businesses.",
-    "That is what The Feelgood Company is here to help create.",
   ],
 };

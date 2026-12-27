@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandHeroMedia } from "@/components/brand/brand-hero-media";
+import { PhotoStack } from "@/components/brand/photo-stack";
 import { Arrow } from "@/components/ui/arrow";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { brands, getBrand } from "@/content/brands";
@@ -28,9 +29,9 @@ const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97]";
 
 /*
- * Brand page (case studies, brochure p15–21): title and a wide photo, the overview with the
- * calls to action beside a portrait photo, the group's role beside two more photos, then the
- * other brands. Every block sits on the same page grid. Reservations and website go to the brand's own sites;
+ * Brand page (case studies, brochure p15–22): a full-screen photo with the name; the overview
+ * beside a portrait photo; the group's role beside two photographs (both as before 22 Dec, Salwa
+ * 27 Dec 2026); then the other brands as a list between thin rules. Reservations and website go to the brand's own sites;
  * partnerships and collaborations open the enquiry form with this brand chosen.
  */
 export default async function BrandPage({ params }: PageProps<"/brands/[slug]">) {
@@ -49,16 +50,16 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
       {/* Full-screen hero over the brand's video or photo (Salwa's reference, 13 Dec 2026) */}
       <section
         aria-labelledby="brand-title"
+        data-tone="dark"
         className="brand-hero relative isolate flex flex-col items-center justify-center overflow-hidden py-16 page-x text-center text-cream"
       >
         <BrandHeroMedia photo={brand.hero} video={brand.video} />
         <div className="relative flex max-w-3xl flex-col items-center gap-4" data-enter>
-          <p className="text-xs font-bold tracking-[0.06em]">Portfolio brand</p>
-          <h1 id="brand-title" className="text-h1 font-bold">
+          <p className="text-xs font-bold tracking-[0.12em] uppercase">Our brand portfolio</p>
+          <h1 id="brand-title" className="text-title font-black">
             {brand.name}
           </h1>
-          <span aria-hidden="true" className="h-0.5 w-12 bg-sunny" />
-          <p className="text-lead">{brand.tagline}</p>
+          <p className="text-sm font-bold tracking-[0.12em] uppercase">{brand.tagline}</p>
           <ul className="mt-4 flex flex-wrap justify-center gap-3">
             <li>
               {/* TODO(client): reservation address. "#" is a placeholder until it arrives. */}
@@ -111,88 +112,114 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
         </a>
       </section>
 
-      <section id="overview" aria-labelledby="overview-title" className="bg-cream section-y page-x">
-        <div className="page-width grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-16">
+      {/* Overview as before 22 Dec (Salwa, 27 Dec 2026): the text, calls to action and Instagram
+          on the left; on the right the brand's photos fanned like cards (27 Dec 2026) */}
+      <section id="overview" aria-labelledby="overview-title" className="bg-cream-deep page-x section-y">
+        <div className="page-width split">
           <div className="flex flex-col gap-6">
-            <SectionHeading id="overview-title">Overview</SectionHeading>
-            <div className="flex flex-col gap-3" data-reveal>
+            <SectionHeading kicker="Overview" id="overview-title">
+              {brand.name}
+            </SectionHeading>
+            <p className="text-xs font-bold tracking-[0.12em] text-charcoal uppercase" data-reveal>
+              {brand.tagline}
+            </p>
+            <div className="flex flex-col gap-3 text-[0.9375rem] leading-relaxed" data-reveal>
               {brand.overview.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <div data-reveal>
+            <div data-reveal style={{ "--reveal-delay": "140ms" } as React.CSSProperties}>
               <CtaRow ctas={ctas} />
             </div>
+            {/* Each brand's Instagram (client meeting, 22 Dec 2026) */}
+            {brand.instagram ? (
+              <p data-reveal style={{ "--reveal-delay": "220ms" } as React.CSSProperties}>
+                <a
+                  href={`https://www.instagram.com/${brand.instagram}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-11 items-center gap-2.5 text-sm font-bold text-charcoal underline decoration-sage decoration-2 underline-offset-4 hover:decoration-charcoal"
+                >
+                  <InstagramIcon />
+                  Follow {brand.name} on Instagram
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            ) : null}
           </div>
-          <div
-            className="relative aspect-[4/5] w-full max-w-[20rem] justify-self-center overflow-hidden rounded-xl md:justify-self-end"
-            data-reveal
-            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
-          >
-            <Image src={brand.cover.src} alt={brand.cover.alt} fill sizes="20rem" className="object-cover" />
-          </div>
+          <PhotoStack photos={[brand.cover, ...brand.gallery]} name={brand.name} />
         </div>
       </section>
 
-      <section aria-labelledby="role-title" className="bg-green section-y page-x text-cream">
-        <div className="page-width grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
-          <ul className="grid grid-cols-2 gap-4" aria-label={`${brand.name} photographs`}>
-            {brand.gallery.map((photo, i) => (
-              <li
-                key={photo.src}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
-                className={cn("relative aspect-[4/5] overflow-hidden rounded-xl", i === 1 && "mt-10")}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 48rem) 22vw, 45vw"
-                  className="object-cover"
-                />
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col gap-6 md:order-first">
-            <SectionHeading kicker="The Feelgood Company" id="role-title" tone="green">
+      {/* The group's role on green with two staggered photographs, as before 22 Dec */}
+      <section aria-labelledby="role-title" className="bg-green page-x section-y text-cream">
+        <div className="page-width split">
+          <div className="flex flex-col gap-6">
+            <SectionHeading kicker={brand.name} id="role-title" tone="green">
               Our role
             </SectionHeading>
-            <div className="flex flex-col gap-3" data-reveal>
+            <div className="flex flex-col gap-3 text-[0.9375rem] leading-relaxed" data-reveal>
               {brand.role.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           </div>
+          <ul
+            className="mx-auto grid w-full max-w-[34rem] grid-cols-2 gap-4"
+            aria-label={`${brand.name} photographs`}
+          >
+            {brand.gallery.map((photo, i) => (
+              <li
+                key={photo.src}
+                data-reveal="pop"
+                style={{ "--reveal-delay": `${i * 140}ms` } as React.CSSProperties}
+                className={cn(
+                  "relative aspect-[4/5] max-w-none overflow-hidden rounded-lg lg:max-h-[56svh]",
+                  i === 1 && "mt-10",
+                )}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 64rem) 17rem, 45vw"
+                  className="object-cover"
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <nav aria-labelledby="more-title" className="bg-cream section-y page-x">
-        <div className="page-width">
-          <SectionHeading id="more-title">More from our portfolio</SectionHeading>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-6">
+      <nav aria-labelledby="more-title" className="bg-cream-deep page-x section-y">
+        <div className="page-width split">
+          <SectionHeading kicker="Our brand portfolio" id="more-title">
+            More brands
+          </SectionHeading>
+          <ul className="flex flex-col divide-y divide-sage">
             {others.map((other, i) => (
               <li
                 key={other.slug}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
+                data-reveal="pop"
+                style={{ "--reveal-delay": `${i * 140}ms` } as React.CSSProperties}
+                className="max-w-none"
               >
-                <Link
-                  href={`/brands/${other.slug}`}
-                  className="group block overflow-hidden rounded-xl bg-cream-deep"
-                >
-                  <span className="relative block aspect-[4/3] overflow-hidden">
+                <Link href={`/brands/${other.slug}`} className="group flex items-center gap-5 py-4">
+                  <span className="relative block aspect-square w-20 flex-none overflow-hidden rounded-md sm:w-24">
                     <Image
                       src={other.cover.src}
                       alt=""
                       fill
-                      sizes="(min-width: 40rem) 30vw, 90vw"
-                      className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                      sizes="6rem"
+                      className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                     />
                   </span>
-                  <span className="block p-5">
-                    <span className="block text-h3 font-bold text-green">{other.name}</span>
-                    <span className="block text-sm">{other.tagline}</span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-h3 font-black text-charcoal">{other.name}</span>
+                    <span className="text-xs font-bold tracking-[0.12em] uppercase">{other.tagline}</span>
+                  </span>
+                  <span className="text-charcoal">
+                    <Arrow />
                   </span>
                 </Link>
               </li>
@@ -216,7 +243,7 @@ function CtaRow({ ctas }: { ctas: Array<{ label: string; href: string }> }) {
               "group",
               i === 0
                 ? "bg-green text-cream hover:bg-green/90"
-                : "text-green ring-1 ring-green ring-inset hover:bg-green/5",
+                : "text-charcoal ring-1 ring-charcoal ring-inset hover:bg-charcoal/5",
             )}
           >
             {cta.label} enquiry
@@ -225,5 +252,23 @@ function CtaRow({ ctas }: { ctas: Array<{ label: string; href: string }> }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }

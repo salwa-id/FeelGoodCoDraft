@@ -6,7 +6,7 @@ export const metadata = { title: "Page not found", robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <section className="section-y page-x">
+    <section className="page-x section-y">
       <div className="page-width flex flex-col items-center gap-8">
         <PageIntro title="This page isn’t here">
           <p>The link may be old, or the address may have a typo.</p>

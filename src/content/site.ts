@@ -30,6 +30,7 @@ export type NavItem = { label: string; href: string; children?: NavItem[] };
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   {
     label: "Brands",
     href: "/brands",

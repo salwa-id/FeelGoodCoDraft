@@ -11,7 +11,7 @@ export function LoadingDots() {
   return (
     <div
       role="status"
-      className="flex flex-1 [animation:fgc-fade-in_200ms_var(--ease-out)_400ms_forwards] items-start section-y page-x opacity-0"
+      className="flex flex-1 [animation:fgc-fade-in_200ms_var(--ease-out)_400ms_forwards] items-start page-x section-y opacity-0"
     >
       <div className="page-width flex flex-col gap-4">
         <div className="flex gap-2" aria-hidden="true">

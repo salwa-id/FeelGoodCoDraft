@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
+import { ctaClasses } from "@/components/ui/button-styles";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 /*
- * Brochure p10, Projects in development. The heading and a short invitation sit above in one
- * column, the status line below the cards; the projects run side by side in one row (Salwa, 13 Dec 2026), each with its photo, a large number,
- * the description and a "Got one?" button to the enquiry form about that project.
+ * Brochure p11, Projects in development, on green. The projects run side by side, each with its
+ * photo, number, name and the brochure description, no card around it (client meeting,
+ * 22 Dec 2026). One invitation under all of them replaces the button on each project.
  * Fits one to five projects: three or fewer share a row, four or five wrap evenly.
  */
 const columns: Record<number, string> = {
@@ -19,89 +20,65 @@ const columns: Record<number, string> = {
   5: "md:grid-cols-3",
 };
 
-/* Brochure p11 colours: terracotta, green, Sunny; green becomes Charcoal on this green section
-   (Salwa, 20 Dec 2026) */
-const tone = ["text-terracotta", "text-charcoal", "text-sunny"];
+/* Brochure p11 dashes, without Sunny or green on the green section */
+const dash = ["bg-terracotta", "bg-butter", "bg-sage"];
 
 export function Projects() {
   const items = projects.items.slice(0, 5);
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="bg-green section-y page-x text-cream">
+    <section id="projects" aria-labelledby="projects-title" className="bg-green page-x section-y text-cream">
       <div className="page-width">
-        <div className="flex flex-col gap-5">
-          <SectionHeading kicker={projects.kicker} id="projects-title" tone="green">
-            {projects.title}
-          </SectionHeading>
-          <p className="max-w-[60ch] text-sm leading-relaxed" data-reveal>
-            {projects.lead}
-          </p>
-        </div>
+        <SectionHeading kicker={projects.kicker} id="projects-title" tone="green" long>
+          {projects.title}
+        </SectionHeading>
 
-        <ol className={cn("mt-10 grid grid-cols-1 gap-4 lg:gap-6", columns[items.length] ?? columns[3])}>
+        <ol
+          className={cn(
+            "mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:mt-10 lg:gap-x-12",
+            columns[items.length] ?? columns[3],
+          )}
+        >
           {items.map((project, i) => (
             <li
               key={project.id}
-              data-reveal
-              style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
-              className="group flex max-w-none min-w-0 flex-col rounded-xl bg-cream p-3 text-charcoal transition-transform duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5"
+              data-reveal="pop"
+              style={{ "--reveal-delay": `${i * 150}ms` } as React.CSSProperties}
+              className="flex max-w-none min-w-0 flex-col"
             >
-              <div className="relative aspect-[3/2] overflow-hidden rounded-lg">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-lg lg:aspect-[16/10] lg:max-h-[30svh] lg:w-full">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
                   sizes="(min-width: 48rem) 30vw, 90vw"
-                  className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                  className="object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col gap-2 px-3 pt-5 pb-3">
-                <p className="flex flex-wrap items-baseline gap-x-3">
-                  <span
-                    aria-hidden="true"
-                    className={cn("text-h3 font-bold tabular-nums", tone[i % tone.length])}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={cn("text-h3 font-bold", tone[i % tone.length])}>{project.name}</span>
-                </p>
-                <p className="text-sm leading-relaxed">{project.body}</p>
-                {/* Every card says why "Got one?" is asked (client team, 15 Dec 2026) */}
-                <p className="mt-auto flex items-center gap-2 pt-3 text-xs font-bold tracking-[0.04em] text-charcoal">
-                  <Pin />
-                  {projects.status}
-                </p>
-                <Link
-                  href={`/contact?enquiry=location&about=${project.id}`}
-                  className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-sage px-5 text-sm font-bold text-ink transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-sage/80 active:scale-[0.97]"
-                >
-                  {projects.cta}
-                  <span className="sr-only"> Tell us about a location for {project.name}</span>
-                  <Arrow />
-                </Link>
-              </div>
+              <span aria-hidden="true" className={cn("mt-5 block h-1 w-10", dash[i % dash.length])} />
+              <h3 className="mt-3 flex items-baseline gap-3 text-h3 font-black">
+                <span aria-hidden="true" className="text-sm tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {project.name}
+              </h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed">{project.body}</p>
             </li>
           ))}
         </ol>
+
+        {/* One call to action under all the projects (client meeting, 22 Dec 2026) */}
+        <div
+          className="mt-10 flex flex-col gap-4 border-t border-cream/25 pt-6 sm:flex-row sm:items-center sm:justify-between"
+          data-reveal
+        >
+          <p className="text-h3 font-black">{projects.cta.question}</p>
+          <Link href={projects.cta.href} className={ctaClasses.cream}>
+            {projects.cta.label}
+            <Arrow />
+          </Link>
+        </div>
       </div>
     </section>
-  );
-}
-
-function Pin() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinejoin="round"
-    >
-      <path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z" />
-      <circle cx="8" cy="6.7" r="1.6" />
-    </svg>
   );
 }

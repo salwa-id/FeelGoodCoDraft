@@ -23,18 +23,18 @@ export default function AwardsPage() {
   const [featured, ...rest] = awards;
   return (
     <>
-      <section aria-labelledby="awards-title" className="bg-green py-14 page-x text-cream md:py-20">
-        <div className="page-width flex flex-col items-center text-center">
-          <SectionHeading as="h1" kicker="Recognition" id="awards-title" tone="green" align="center">
+      <section aria-labelledby="awards-title" data-short className="bg-green page-x section-y text-cream">
+        <div className="page-width split lg:items-end">
+          <SectionHeading as="h1" kicker="Recognition" id="awards-title" tone="green">
             {awardsPage.title}
           </SectionHeading>
-          <p className="mt-5 max-w-[46ch] text-lead" data-reveal>
+          <p className="max-w-[46ch] text-[0.9375rem] leading-relaxed" data-reveal>
             {awardsPage.lead}
           </p>
         </div>
       </section>
 
-      <section aria-label="All awards" className="bg-cream section-y page-x">
+      <section aria-label="All awards" className="bg-cream-deep page-x section-y">
         <div className="page-width flex flex-col gap-6">
           {featured ? <AwardCard award={featured} featured /> : <p>Awards will be listed here soon.</p>}
           {rest.length ? (
@@ -42,8 +42,8 @@ export default function AwardsPage() {
               {rest.map((award, i) => (
                 <li
                   key={award.slug}
-                  data-reveal
-                  style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
+                  data-reveal="pop"
+                  style={{ "--reveal-delay": `${i * 130}ms` } as React.CSSProperties}
                   className="flex"
                 >
                   <AwardCard award={award} />
@@ -62,14 +62,14 @@ function AwardCard({ award, featured }: { award: (typeof awards)[number]; featur
   return (
     <article
       className={cn(
-        "group grid w-full grid-cols-1 overflow-hidden rounded-xl bg-cream-deep",
+        "group grid w-full grid-cols-1 overflow-hidden rounded-xl bg-cream",
         featured && "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]",
       )}
-      data-reveal={featured ? "" : undefined}
+      data-reveal={featured ? "pop" : undefined}
     >
       <div
         className={cn(
-          "relative overflow-hidden bg-cream",
+          "relative overflow-hidden bg-cream-deep",
           featured ? "aspect-[16/10] md:aspect-auto md:min-h-[22rem]" : "aspect-[4/3]",
         )}
       >
@@ -94,9 +94,9 @@ function AwardCard({ award, featured }: { award: (typeof awards)[number]; featur
           ) : null}
           <time dateTime={award.date}>{dateFormat.format(new Date(award.date))}</time>
           <span aria-hidden="true">·</span>
-          <span className="text-green">{brandName(award.brand)}</span>
+          <span className="tracking-[0.12em] uppercase">{brandName(award.brand)}</span>
         </p>
-        <Heading className={cn("font-bold text-green", featured ? "text-h2" : "text-h3")}>
+        <Heading className={cn("font-black text-charcoal", featured ? "text-h2" : "text-h3")}>
           {award.title}
         </Heading>
         <p className="text-xs font-bold tracking-[0.06em]">{award.publication}</p>

@@ -7,7 +7,8 @@ import { legalNav, mainNav, site } from "@/content/site";
 
 /*
  * Footer from the mockup (Salwa, 13 Dec 2026): logo left, navigation centred, Instagram right,
- * then the tagline and copyright line centred. Black text on Sunny (9.6:1).
+ * then the copyright line centred. Black text on Sunny (9.6:1). The Sourcebook tagline was
+ * removed on 22 Dec 2026 (only brochure wording).
  */
 const small = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
@@ -49,7 +50,6 @@ export function SiteFooter() {
         </a>
       </div>
       <div className="page-width mt-8 flex flex-col gap-3 text-sm md:items-center md:text-center">
-        <p className="max-w-none tracking-[0.03em]">{site.tagline}</p>
         <p className="text-xs">
           © <CopyrightYear /> {site.shortName} All rights reserved.
         </p>

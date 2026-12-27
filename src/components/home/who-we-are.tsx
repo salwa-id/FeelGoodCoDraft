@@ -1,44 +1,40 @@
 import Link from "next/link";
+import { Arrow } from "@/components/ui/arrow";
+import { ctaClasses } from "@/components/ui/button-styles";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { whoWeAre } from "@/content/home";
 import { CountUp } from "./count-up";
-import { Arrow } from "@/components/ui/arrow";
 import { LogoMarquee } from "./logo-marquee";
 
 /*
- * Mockup layout (text left, picture right) with the brochure p3 figures in place of the picture.
- * Both halves take the same width. Below, the publication logos slide past in a slow loop.
+ * Brochure p3, Who we are: Company snapshot. The big title on the left; on the right the
+ * figures as a list between thin rules, like the brochure, with no box around them (client
+ * meeting, 22 Dec 2026). Below, the publication logos slide past in a slow loop.
  */
 export function WhoWeAre() {
   return (
     <>
-      <section id="who" aria-labelledby="who-title" className="bg-cream section-y page-x">
-        <div className="page-width grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
-          <div className="flex min-w-0 flex-col gap-6">
-            <SectionHeading id="who-title">{whoWeAre.title}</SectionHeading>
-            <div className="flex flex-col gap-4" data-reveal>
-              {whoWeAre.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+      <section id="who" aria-labelledby="who-title" className="bg-cream-deep page-x section-y">
+        <div className="page-width split">
+          <div className="flex flex-col gap-8">
+            <SectionHeading kicker={whoWeAre.kicker} id="who-title">
+              {whoWeAre.title}
+            </SectionHeading>
             <div data-reveal>
-              <Link
-                href={whoWeAre.more.href}
-                className="group inline-flex min-h-11 items-center gap-2 rounded-md bg-sunny px-5 text-sm font-bold text-ink transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-butter active:scale-[0.97]"
-              >
+              <Link href={whoWeAre.more.href} className={ctaClasses.green}>
                 {whoWeAre.more.label}
                 <Arrow />
               </Link>
             </div>
           </div>
 
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-6 rounded-xl bg-cream-deep p-6 [--stat:clamp(2.25rem,1.8rem+1.6vw,3.25rem)] sm:grid-cols-2 md:p-10">
+          <dl className="flex flex-col divide-y divide-sage [--stat:clamp(2.25rem,1.7rem+1.8vw,3.5rem)]">
             {whoWeAre.stats.map((stat, i) => (
               <div
                 key={stat.label}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-                className="flex flex-col gap-1 last:sm:col-span-2"
+                data-reveal="pop"
+                style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
+                className="grid grid-cols-[minmax(6.5rem,auto)_minmax(0,1fr)] items-baseline gap-x-6 py-4 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] md:py-5"
               >
                 <dt className="order-last text-sm font-bold text-charcoal">{stat.label}</dt>
                 <dd className="text-(length:--stat) leading-none font-black text-sunny">

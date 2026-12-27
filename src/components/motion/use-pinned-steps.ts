@@ -45,7 +45,10 @@ export function usePinnedSteps(
       const available = window.innerHeight;
       // Try the pinned layout, then fall back if the reader prefers less motion or it does not fit
       section.dataset.mode = "pin";
-      const fits = stage.scrollHeight <= available + 1 && window.innerHeight >= 480;
+      // Wide screens always hold the section, whatever the window height or display scaling
+      // (Salwa, 27 Dec 2026): the stage scales its contents to the screen instead
+      const wide = window.matchMedia("(min-width: 64rem)").matches;
+      const fits = (wide || stage.scrollHeight <= available + 1) && window.innerHeight >= 480;
       if (reduce.matches || !fits) delete section.dataset.mode;
       current = -1;
       update();

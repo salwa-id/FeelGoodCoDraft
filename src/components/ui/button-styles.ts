@@ -22,3 +22,20 @@ const variants: Record<ButtonVariant, string> = {
 export function buttonClasses(variant: ButtonVariant = "primary", className?: string) {
   return cn(base, variants[variant], className);
 }
+
+/*
+ * Calls to action since the 22 Dec 2026 client meeting. On cream-deep sections: Heritage Green
+ * with Warm Cream text (5.4:1). On green sections and photos: Warm Cream with Charcoal text. The
+ * Sunny button (header "Contact us", the reminder) keeps black text: Charcoal on Sunny is 3.75:1,
+ * too faint for a button label.
+ */
+const cta =
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold " +
+  "transition-[transform,background-color,color] duration-200 ease-[var(--ease-out)] active:scale-[0.97]";
+
+export const ctaClasses = {
+  green: cn(cta, "bg-green text-cream hover:bg-green/90"),
+  cream: cn(cta, "bg-cream text-charcoal hover:bg-cream-deep"),
+  sunny: cn(cta, "bg-sunny text-ink hover:bg-butter"),
+  outline: cn(cta, "text-current ring-1 ring-current ring-inset hover:bg-current/10"),
+};

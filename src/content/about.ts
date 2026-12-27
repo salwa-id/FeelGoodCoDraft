@@ -8,7 +8,6 @@ export type Specialist = {
   role: string;
   photo: string;
   expertise: string[];
-  bio: string;
 };
 
 /* Brochure p6 layout: portrait, name, title, years of experience, expertise and education */
@@ -22,9 +21,13 @@ export type Founder = {
 };
 
 export const about = {
-  title: "Meet the Feelgood team",
+  /* Brochure pages 5 to 7 are headed "Team"; the page title is "The Feelgood Team" (Salwa,
+     27 Dec 2026).
+     The description is for search engines and link previews only. */
+  kicker: "The Feelgood Company",
+  title: "The Feelgood Team",
   description:
-    "The Feelgood Company brings together specialists across concept development, operations, culinary execution, customer experience, marketing and corporate development.",
+    "The founders and specialists of The Feelgood Company, a Bahrain hospitality group: owner & developer of brands, provider of bespoke hospitality solutions and outsourced management services.",
 
   team: {
     title: "Our team",
@@ -64,7 +67,7 @@ export const about = {
       },
     ] satisfies Founder[],
     /* Brochure 2026 (15 Dec edition) p7, Our specialists: names, titles, groups, expertise and
-       portraits. The short bio under each comes from the Sourcebook, 06. Our team. */
+       portraits. The Sourcebook bios were removed (only brochure wording, 22 Dec 2026). */
     specialistsTitle: "Our specialists",
     specialistGroups: [
       {
@@ -75,14 +78,12 @@ export const about = {
             role: "Corporate development",
             photo: "/images/team/khalid-almoulani.jpg",
             expertise: ["Finance & accounting", "Commercial planning", "Corporate development"],
-            bio: "Khalid supports the corporate development and strategic growth side of The Feelgood Company.",
           },
           {
             name: "Farrah Alsayed",
             role: "Brand development",
             photo: "/images/team/farrah-alsayed.jpg",
             expertise: ["Brand communications", "Content creation", "Marketing coordination"],
-            bio: "Farrah helps translate hospitality concepts into clear, engaging messages and customer-facing campaigns.",
           },
         ],
       },
@@ -98,7 +99,6 @@ export const about = {
               "Service staffing & training",
               "Hospitality administration",
             ],
-            bio: "Ivy brings experience in project coordination, staffing, administration and front-of-house operations.",
           },
           {
             name: "Amando Lazaro",
@@ -110,39 +110,16 @@ export const about = {
               "Menu engineering & costing",
               "Supply sourcing & management",
             ],
-            bio: "Amando specialises in culinary execution, recipe development, food costing and back-of-house training.",
           },
           {
             name: "John Carlo Sta. Ana",
             role: "Beverages",
             photo: "/images/team/john-carlo-sta-ana.jpg",
             expertise: ["Beverage execution", "Bar training", "Supply sourcing & management"],
-            bio: "John supports beverage execution, bar menu development and practical bar training.",
           },
         ],
       },
     ] satisfies { title: string; people: Specialist[] }[],
-  },
-
-  whoWeWorkWith: {
-    title: "Who we work with",
-    intro: [
-      "The Feelgood Company works with businesses and individuals across the hospitality ecosystem.",
-      "These may include:",
-    ],
-    clients: [
-      "Entrepreneurs developing their first concept",
-      "Established restaurant and café operators",
-      "Hospitality groups",
-      "Investors",
-      "Clubs",
-      "Lifestyle destinations",
-      "Businesses looking to reposition or improve their existing offering",
-    ],
-    outro: [
-      "We can support a complete development journey or provide specialist expertise for a specific challenge.",
-      "Our involvement is shaped by the needs of each project.",
-    ],
   },
 };
 

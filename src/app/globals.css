@@ -65,6 +65,14 @@
   --text-h1--line-height: 1.05;
   --text-display: clamp(min(2.5rem, 11vw), 1.4rem + 3.8vw, 4.75rem);
   --text-display--line-height: 1;
+  /* Section titles since the 22 Dec 2026 client meeting: very big, heavy, tight, left of the text */
+  --text-title: clamp(min(2.875rem, 12.5vw), 1rem + 5vw, 7.25rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.03em;
+  /* The same look for long titles (portfolio, lifecycle), so they stay within three lines */
+  --text-title-long: clamp(min(2.375rem, 10.5vw), 0.9rem + 3.4vw, 5rem);
+  --text-title-long--line-height: 0.98;
+  --text-title-long--letter-spacing: -0.025em;
 
   /* Soft corners only. No pill shapes: the largest radius is for image cards. */
   --radius-sm: 0.375rem;
@@ -90,14 +98,20 @@
 }
 
 @layer base {
+  :root {
+    /* Wide-screen side gutter: room for the header's logo or icons plus breathing space */
+    --gutter: clamp(8.5rem, 3rem + 7vw, 12rem);
+    --top-clear: var(--header-h, 4.5rem);
+  }
+
   html {
     color-scheme: light;
-    background-color: var(--color-cream);
+    background-color: var(--color-cream-deep);
     color: var(--color-charcoal);
     -webkit-text-size-adjust: 100%; /* no font inflation when the phone rotates */
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    scroll-padding-top: calc(var(--header-h, 0px) + 1rem);
+    scroll-padding-top: 0px; /* sections leave room for the floating header themselves */
   }
 
   body {
@@ -116,7 +130,7 @@
   h2,
   h3,
   h4 {
-    font-weight: 700;
+    font-weight: 900; /* heavier Lato for every heading (client meeting, 22 Dec 2026) */
     text-wrap: balance;
     /* Big headers must survive narrow screens and 200% text without overflowing */
     overflow-wrap: break-word;
@@ -125,6 +139,11 @@
   /* Only the biggest headline hyphenates; smaller headings wrap at spaces */
   h1 {
     hyphens: auto;
+  }
+  @media (min-width: 48rem) {
+    h1 {
+      hyphens: manual; /* room enough on tablets and desktops: whole words only */
+    }
   }
 
   p,
@@ -189,13 +208,29 @@
   }
 }
 
-/* Page gutter that also clears the notch in landscape */
+/* Page gutter that also clears the notch in landscape. On wide screens the gutters are wide
+   enough to hold the always-visible header (logo left, icons right), so it never sits on the
+   content, as on alghalia.com (Salwa, 27 Dec 2026). */
 @utility page-x {
   padding-inline-start: max(1.25rem, env(safe-area-inset-left, 0px));
   padding-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
   @variant md {
     padding-inline-start: max(2.5rem, env(safe-area-inset-left, 0px));
     padding-inline-end: max(2.5rem, env(safe-area-inset-right, 0px));
+  }
+  @variant lg {
+    padding-inline-start: var(--gutter);
+    padding-inline-end: var(--gutter);
+  }
+}
+
+/* The header's own edge padding, outside the content gutter */
+@utility edge-x {
+  padding-inline-start: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
+  @variant md {
+    padding-inline-start: max(2rem, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(2rem, env(safe-area-inset-right, 0px));
   }
 }
 
@@ -207,7 +242,24 @@
 
 /* Vertical rhythm between sections; rem-based so it grows with text size */
 @utility section-y {
-  padding-block: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+  /* The top clears the header, so a section's label never sits level with the logo */
+  padding-top: calc(var(--top-clear) + clamp(1.5rem, 0.75rem + 2.5vw, 3.5rem));
+  padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/*
+ * Two-column sections (client meeting, 22 Dec 2026): the big title on the left, the small text on
+ * the right. One switch: to go back to the title above the text, delete the lg rule below.
+ */
+@utility split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  column-gap: clamp(3rem, 1rem + 5vw, 8rem);
+  align-items: start; /* titles at the top of their section (Salwa, 27 Dec 2026, second round) */
+  @variant lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /*
@@ -235,16 +287,15 @@
 
 /* ---------- Home hero (Hero) ---------- */
 .hero {
-  --hero-offset: 6rem;
   position: relative;
-  height: 360svh; /* three scenes; scene two gets the longest stretch */
-  background-color: var(--color-cream);
+  height: 230svh; /* two scenes, each with a good stretch of scroll */
+  background-color: var(--color-green);
 }
 
 .hero-stage {
   position: sticky;
-  top: var(--header-h, 0px); /* sits under the sticky header */
-  height: calc(100svh - var(--hero-offset));
+  top: 0; /* the header floats over it */
+  height: 100svh;
   min-height: 20rem;
   overflow: hidden;
 }
@@ -253,7 +304,7 @@
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: calc(100svh - var(--hero-offset));
+  height: 100svh;
   pointer-events: none;
 }
 
@@ -270,9 +321,7 @@
   pointer-events: none;
 }
 
-/* Each scene's background is now a photo, dimmed over black like the About banner (Salwa,
-   20 Dec 2026: photos replace the old colours). The photos live in the layers, so they rise
-   with the same curtain wipe as the colours did. */
+/* Scene one's photos sit on black, like the About banner */
 .hero-media {
   position: absolute;
   inset: 0;
@@ -287,22 +336,36 @@
   object-fit: cover;
 }
 
-.hero-media img,
-.hero-media video {
-  opacity: 0.42; /* dim enough for cream text over bright plates */
+/* Scene one: the restaurant photos crossfade behind the logo, each with a slow push-in
+   (Salwa, 22 Dec 2026). Dimmed over black so the cream logo reads on every photo. */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1400ms var(--ease-in-out);
+}
+.hero-slide[data-active] {
+  opacity: 0.4; /* darker, so the logo and the line under it read on the brightest photos */
+}
+.hero-slide img {
+  transform: scale(1.06);
+  transition: transform 7000ms linear;
+}
+.hero-slide[data-active] img {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide img {
+    transform: none;
+    transition: none;
+  }
 }
 
 .hero-layer--green {
   background-color: var(--color-green);
 }
 
-.hero-layer--sunny {
-  background-color: var(--color-sunny);
-}
-
-.hero[data-scene="1"] .hero-layer--green,
-.hero[data-scene="2"] .hero-layer--green,
-.hero[data-scene="2"] .hero-layer--sunny {
+.hero[data-scene="1"] .hero-layer--green {
   clip-path: circle(150% at 50% 115%);
 }
 
@@ -333,8 +396,7 @@
 
 /* The incoming scene waits for the colour to rise behind it */
 .hero[data-scene="0"] [data-scene-index="0"],
-.hero[data-scene="1"] [data-scene-index="1"],
-.hero[data-scene="2"] [data-scene-index="2"] {
+.hero[data-scene="1"] [data-scene-index="1"] {
   opacity: 1;
   transform: none;
   filter: none;
@@ -342,50 +404,9 @@
   transition-delay: 350ms, 350ms, 350ms, 0s;
 }
 
-.hero-cue {
-  color: var(--color-cream);
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  border-radius: var(--radius-md);
-}
-
-.hero-cue-dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background-color: var(--color-butter);
-  transition: transform 150ms var(--ease-out);
-  animation: fgc-nudge 2.4s var(--ease-in-out) 1.5s 3;
-}
-
-.hero-cue:active .hero-cue-dot {
-  transform: scale(0.95);
-}
-
-@keyframes fgc-nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(0.35rem);
-  }
-}
-
 /* Logo size: never wider than 22rem or 62vw, and short enough for a phone in landscape */
 .hero-logo {
-  width: min(19rem, 58vw, (100svh - var(--hero-offset)) * 1);
+  width: min(19rem, 58vw, 42svh);
 }
 
 /* Stacked fallback: a scene taller than the screen (set by Hero), JavaScript off, or reduced motion */
@@ -397,8 +418,7 @@
   height: auto;
   overflow: visible;
 }
-.hero[data-stack] .hero-layer,
-.hero[data-stack] .hero-cue {
+.hero[data-stack] .hero-layer {
   display: none;
 }
 .hero[data-stack] .hero-scene {
@@ -410,13 +430,10 @@
   padding-block: clamp(3rem, 2rem + 4vw, 6rem);
 }
 .hero[data-stack] .hero-scene--first {
-  min-height: calc(100svh - var(--hero-offset));
+  min-height: 100svh;
 }
 .hero[data-stack] .hero-scene--green {
   background-color: var(--color-green);
-}
-.hero[data-stack] .hero-scene--sunny {
-  background-color: var(--color-sunny);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -428,8 +445,7 @@
     height: auto;
     overflow: visible;
   }
-  .hero .hero-layer,
-  .hero .hero-cue {
+  .hero .hero-layer {
     display: none;
   }
   .hero .hero-scene {
@@ -441,13 +457,10 @@
     padding-block: clamp(3rem, 2rem + 4vw, 6rem);
   }
   .hero .hero-scene--first {
-    min-height: calc(100svh - var(--hero-offset));
+    min-height: 100svh;
   }
   .hero .hero-scene--green {
     background-color: var(--color-green);
-  }
-  .hero .hero-scene--sunny {
-    background-color: var(--color-sunny);
   }
 }
 
@@ -481,32 +494,53 @@
   }
 }
 
-/* ---------- Philosophy Venn: the active circle fills from its centre ---------- */
-.venn-fill {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.001);
-  transition: transform 900ms var(--ease-glide);
+/* ---------- Philosophy Venn, drawn like brochure p4 ----------
+   Solid green-sage circles that overlap in a darker shade, a Sunny centre with dark text and
+   light labels. The chosen circle turns terracotta, its overlaps a deeper terracotta. */
+.venn {
+  --venn-fill: color-mix(in srgb, var(--color-sage) 62%, var(--color-green));
+  --venn-overlap: color-mix(in srgb, var(--color-sage) 30%, var(--color-green));
+  --venn-active: var(--color-terracotta);
+  --venn-active-overlap: color-mix(in srgb, var(--color-terracotta) 72%, var(--color-ink));
 }
-
-.venn-label {
-  transition: fill 500ms var(--ease-glide);
+.venn-circle,
+.venn-overlap {
+  fill: var(--venn-fill);
+  transition: fill 600ms var(--ease-in-out);
 }
-
-[data-active] > .venn-fill {
-  transform: scale(1);
+.venn-overlap {
+  fill: var(--venn-overlap);
 }
-
-/* The open item's description: grid rows animate from 0fr to 1fr, so height eases smoothly */
+.venn-circle[data-active] {
+  fill: var(--venn-active);
+}
+.venn-overlap[data-active] {
+  fill: var(--venn-active-overlap);
+}
+.venn-centre {
+  fill: var(--color-sunny);
+  stroke: var(--color-cream-deep);
+  stroke-width: 3;
+  transition: fill 600ms var(--ease-in-out);
+}
+.venn-centre[data-active] {
+  fill: var(--color-terracotta);
+}
+.venn-centre-label {
+  fill: var(--color-charcoal);
+  transition: fill 600ms var(--ease-in-out);
+}
+.venn-centre[data-active] + .venn-centre-label {
+  fill: var(--color-cream);
+}
 .venn-body {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 320ms var(--ease-out),
-    opacity 240ms var(--ease-out);
+    grid-template-rows 500ms var(--ease-in-out),
+    opacity 400ms var(--ease-in-out);
 }
-
 .venn-body[data-open] {
   grid-template-rows: 1fr;
   opacity: 1;
@@ -523,9 +557,11 @@
   height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: clip;
-  padding-block: clamp(1.25rem, 4svh, 4rem);
+  /* The top clears the header, like every other section */
+  padding-top: calc(var(--top-clear) + clamp(1.5rem, 0.75rem + 2.5vw, 3.5rem));
+  padding-bottom: clamp(1.25rem, 4svh, 4rem);
 }
 
 .pinned:not([data-mode="pin"]) .pin-only,
@@ -538,57 +574,89 @@
 .folio-strip {
   display: flex;
   gap: 0.5rem;
-  height: clamp(13rem, 100svh - var(--header-h, 4rem) - 21rem, 30rem);
+  height: clamp(13rem, 100svh - 21rem, 30rem);
 }
 
 @media (min-width: 48rem) {
   .folio-strip {
     gap: 0.75rem;
-    height: clamp(16rem, 100svh - var(--header-h, 5rem) - 18rem, 32rem);
+    height: clamp(16rem, 100svh - 18rem, 32rem);
   }
 }
 
-/* Pinned: the strip takes whatever height the heading and caption leave, so it fits any
-   laptop screen and the scroll animation always runs (Salwa, 13 Dec 2026) */
+/* Title, strip and caption: stacked on phones; on wide screens the title and caption on the
+   left and the strip filling the right (client meeting, 22 Dec 2026) */
+.folio-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "strip" "side";
+  row-gap: 1.5rem;
+}
+.folio-head {
+  grid-area: head;
+}
+.folio-strip {
+  grid-area: strip;
+}
+.folio-side {
+  grid-area: side;
+}
+
+/* Wide screens: the title and caption stacked on the left, centred against a strip of a fixed,
+   moderate height on the right, so the two never overlap (Salwa, 27 Dec 2026) */
+@media (min-width: 64rem) {
+  .folio-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "head strip" "side strip";
+    align-content: start;
+    column-gap: clamp(3rem, 1rem + 4vw, 6rem);
+    row-gap: clamp(1.5rem, 4svh, 2.5rem);
+  }
+  .folio-head {
+    align-self: start;
+  }
+  .folio-side {
+    align-self: start;
+  }
+  .folio-strip {
+    align-self: start;
+    height: clamp(20rem, 62svh, 34rem);
+  }
+}
+
+/* Pinned: everything fits the screen; the strip takes the height that is left */
 .pinned[data-mode="pin"] .folio-body {
   flex: 1 1 auto;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.folio-main {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-@media (min-width: 64rem) {
-  .folio-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    column-gap: 3.5rem;
-  }
-}
-
-.pinned[data-mode="pin"] .folio-main {
-  flex: 1 1 0;
-  min-height: 0;
+  grid-template-rows: auto minmax(9rem, 1fr) auto;
 }
 
 .pinned[data-mode="pin"] .folio-strip {
-  flex: 1 1 0;
   height: auto;
-  min-height: 9rem;
   max-height: 34rem;
 }
 
+/* Pinned on wide screens: the strip is as tall as the title and caption beside it, and the
+   title shrinks on short windows, so the stage always fits and the section pins (27 Dec 2026) */
 @media (min-width: 64rem) {
+  /* The strip runs from just under the logo row to near the bottom of the screen; the title
+     sits at its top and the brand's caption at its foot */
+  .pinned[data-mode="pin"] .folio-body {
+    flex: 0 0 auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
   .pinned[data-mode="pin"] .folio-strip {
-    height: 100%;
-    max-height: 36rem;
+    align-self: stretch;
+    height: calc(100svh - var(--top-clear) - 0.25rem - clamp(2rem, 1.5rem + 2vw, 4rem));
+    min-height: 16rem;
+    max-height: none;
+  }
+  .pinned[data-mode="pin"] .folio-side {
+    align-self: end;
+  }
+  .pinned[data-mode="pin"] .folio-head h2 {
+    font-size: min(var(--text-title-long), 7.5svh);
   }
 }
 
@@ -622,7 +690,8 @@
 .folio-shade {
   position: absolute;
   inset: 0;
-  background-color: color-mix(in srgb, var(--color-green) 62%, transparent);
+  /* Folded brands are darkened with black, not tinted green (client meeting, 22 Dec 2026) */
+  background-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
   transition: opacity 800ms var(--ease-glide);
 }
 
@@ -735,45 +804,6 @@
 /* ---------- Lifecycle: stages crossfade (Salwa, 20 Dec 2026: smoother, eased) ----------
    Interruptible transitions instead of keyframes: the old stage fades out while the new one
    fades and rises in just after it, then its items follow one by one. */
-.lc-panel {
-  transition:
-    opacity 420ms var(--ease-in-out) 120ms,
-    transform 520ms var(--ease-out) 120ms,
-    visibility 0s linear 0s;
-}
-
-.lc-panel[data-off] {
-  opacity: 0;
-  transform: translateY(0.5rem);
-  visibility: hidden;
-  transition:
-    opacity 260ms var(--ease-in-out),
-    transform 260ms var(--ease-in-out),
-    visibility 0s linear 260ms;
-}
-
-.lc-item {
-  transition:
-    opacity 400ms var(--ease-out),
-    transform 480ms var(--ease-out);
-  transition-delay: calc(220ms + var(--i, 0) * 70ms);
-}
-
-.lc-panel[data-off] .lc-item {
-  opacity: 0;
-  transform: translateY(0.375rem);
-  transition-delay: 0s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lc-panel,
-  .lc-panel[data-off],
-  .lc-item {
-    transform: none !important;
-    transition-property: opacity, visibility;
-  }
-}
-
 /* Smooth jumps for in-page links, only when motion is welcome. data-scroll-behavior on <html>
    tells Next.js to switch it off during page changes, so a new page opens at the top at once. */
 @media (prefers-reduced-motion: no-preference) {
@@ -793,7 +823,7 @@
   }
   .hero-bubbles,
   .hero-layer,
-  .hero-cue {
+  .hero-controls {
     display: none;
   }
   .hero {
@@ -975,21 +1005,26 @@
 /* ---------- Every section fills the screen under the header (Salwa, 13 Dec 2026) ----------
    Content centres vertically; a section with more content simply grows. Pinned sections
    keep their own scroll height. */
-main > section:not(.hero, .marquee, [data-mode="pin"]) {
-  min-height: 100svh; /* the header fades away while scrolling, so sections get the whole screen */
+main > section:not(.hero, .marquee, [data-mode="pin"], [data-short]),
+main > nav {
+  min-height: 100svh; /* the header floats and fades away, so sections get the whole screen */
   display: flex;
   flex-direction: column;
+  justify-content: flex-start; /* titles at the top, not centred (Salwa, 27 Dec 2026) */
+}
+/* Photo banners keep their content centred */
+main > section[data-tone="dark"] {
   justify-content: center;
 }
 
 /* The first section of a page still shares its screen with the header */
-main > section:first-child:not(.hero, [data-mode="pin"]) {
-  min-height: calc(100svh - var(--header-h, 4.5rem));
+main > section:first-child:not(.hero, [data-mode="pin"], [data-short]) {
+  min-height: 100svh; /* the header floats over it */
 }
 
 /* ---------- Brand page hero: one screen under the header ---------- */
 .brand-hero {
-  min-height: calc(100svh - var(--header-h, 4.5rem));
+  min-height: 100svh;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1065,24 +1100,122 @@ main > section#who {
   transition-delay: 0s;
 }
 
-/* ---------- Header: fades away while scrolling down, back on the way up (client team, 15 Dec) ---------- */
-@media (min-height: 30rem) {
-  .site-header {
-    transition:
-      transform 320ms var(--ease-out),
-      opacity 240ms var(--ease-out);
-  }
-  .site-header[data-hidden] {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
+/* ---------- Floating header (client meeting, 22 Dec 2026) ---------- */
+.site-header {
+  color: var(--color-ink);
+  transition:
+    transform 500ms var(--ease-out),
+    opacity 400ms var(--ease-out);
+}
+.site-header[data-hidden] {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.header-logo {
+  color: var(--color-ink); /* black over cream: the logo is never recoloured there */
+  transition: color 500ms var(--ease-in-out);
+}
+/* Header icons: no background, just the line drawing in the header's tone */
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; /* fixed, so the header still fits a small phone with enlarged text */
+  height: 44px;
+  border-radius: var(--radius-sm);
+  transition: transform 200ms var(--ease-out);
+}
+.header-icon:active {
+  transform: scale(0.92);
+}
+.menu-line-2,
+.menu-line-3 {
+  transition: width 400ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-icon:hover .menu-line-2,
+  .menu-icon:hover .menu-line-3 {
+    width: 1.75rem;
   }
 }
-
-@media (min-height: 30rem) and (prefers-reduced-motion: reduce) {
+.site-header[data-tone="dark"] .header-logo {
+  color: var(--color-cream); /* Warm Cream on dark photos and green (Brand Guidelines §6) */
+}
+.site-header .header-icon {
+  color: var(--color-charcoal);
+}
+.site-header[data-tone="dark"] .header-icon {
+  color: var(--color-cream);
+}
+/* The menu's close button is always light on the green panel */
+.site-header .site-menu .header-icon {
+  color: var(--color-cream);
+}
+.site-header[data-tone="dark"] :focus-visible {
+  outline-color: var(--color-sunny);
+}
+@media (prefers-reduced-motion: reduce) {
   .site-header[data-hidden] {
     transform: none;
     visibility: hidden;
+  }
+}
+
+/* The full-screen menu: wipes down from the top, links fade in one after another */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh; /* exactly one screen, never more */
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-menu::backdrop {
+  background: transparent;
+}
+.site-menu[open] {
+  animation: fgc-menu-in 650ms var(--ease-in-out) both;
+}
+.site-menu[open][data-closing] {
+  animation: fgc-menu-out 420ms var(--ease-in-out) both;
+}
+.site-menu[open] .menu-item {
+  animation: fgc-menu-item 700ms var(--ease-out) both;
+  animation-delay: calc(250ms + var(--i, 0) * 70ms);
+}
+.site-menu :focus-visible {
+  outline-color: var(--color-sunny);
+}
+@keyframes fgc-menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fgc-menu-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes fgc-menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1111,4 +1244,192 @@ main > section#who {
   scale: 1;
   visibility: visible;
   transition-delay: 0s;
+}
+
+/* Hero slider arrows: round outline buttons on the photo, like the site's other round controls */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--color-cream);
+  border: 1px solid color-mix(in srgb, var(--color-cream) 60%, transparent);
+  transition:
+    background-color 200ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-arrow:hover {
+    background-color: color-mix(in srgb, var(--color-cream) 14%, transparent);
+  }
+}
+.hero-arrow:active {
+  transform: scale(0.94);
+}
+
+/* A short page header (awards): two thirds of the screen */
+main > section[data-short] {
+  min-height: 68svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ---------- Sections slide over one another (client reference alghalia.com, 22 Dec 2026) ----------
+   SectionStack marks every section that fits the screen with data-panel; it then holds still at
+   the top while the next section slides up over it. Taller sections scroll normally. */
+main > section,
+main > nav {
+  position: relative;
+}
+main > [data-panel] {
+  position: sticky;
+  top: 0;
+}
+
+/* The page behind the menu does not scroll */
+html:has(.site-menu[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Contact reminder at the end of a page (client meeting, 22 Dec 2026) ---------- */
+.contact-nudge {
+  clip-path: inset(0 0 0 0 round var(--radius-lg));
+  transition:
+    clip-path 900ms var(--ease-in-out),
+    transform 900ms var(--ease-out),
+    opacity 500ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+.contact-nudge[data-hidden] {
+  clip-path: inset(0 0 0 100% round var(--radius-lg));
+  transform: translateX(2rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    clip-path 350ms var(--ease-out),
+    transform 350ms var(--ease-out),
+    opacity 300ms var(--ease-out),
+    visibility 0s linear 350ms;
+}
+/* Its lines follow the wipe one after another */
+.contact-nudge .nudge-part {
+  transition:
+    opacity 600ms var(--ease-out) calc(350ms + var(--i, 0) * 110ms),
+    transform 700ms var(--ease-out) calc(350ms + var(--i, 0) * 110ms);
+}
+.contact-nudge[data-hidden] .nudge-part {
+  opacity: 0;
+  transform: translateX(1rem);
+  transition-duration: 200ms;
+  transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-nudge,
+  .contact-nudge[data-hidden],
+  .contact-nudge .nudge-part {
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/* ---------- Lifecycle journey: the chosen stage's panel ---------- */
+.lc-panel {
+  transition:
+    opacity 420ms var(--ease-in-out) 120ms,
+    transform 520ms var(--ease-out) 120ms,
+    visibility 0s linear 0s;
+}
+
+.lc-panel[data-off] {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  visibility: hidden;
+  transition:
+    opacity 260ms var(--ease-in-out),
+    transform 260ms var(--ease-in-out),
+    visibility 0s linear 260ms;
+}
+
+.lc-item {
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 480ms var(--ease-out);
+  transition-delay: calc(220ms + var(--i, 0) * 70ms);
+}
+
+.lc-panel[data-off] .lc-item {
+  opacity: 0;
+  transform: translateY(0.375rem);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-panel,
+  .lc-panel[data-off],
+  .lc-item {
+    transform: none !important;
+    transition-property: opacity, visibility;
+  }
+}
+
+/* Areas of focus: its title sits higher than other sections', close under the header, so the
+   wheel has room below it (Salwa, 27 Dec 2026) */
+.pinned[data-mode="pin"] .focus-stage,
+.pinned[data-mode="pin"] .folio-stage {
+  padding-top: calc(var(--top-clear) + 0.25rem);
+}
+/* The brand portfolio too, just under the logo row (Salwa, 27 Dec 2026) */
+
+/* ---------- Brand overview photos, fanned like cards (Salwa, 27 Dec 2026) ----------
+   --d is a photo's place in the pile: 0 in front, 1 just behind, and so on. Each one further
+   back sits a little to the right, turned a little more, smaller and darker. */
+.photo-card {
+  transform-origin: 20% 100%;
+  transform: translateX(calc(var(--d) * 11%)) rotate(calc(var(--d) * 5deg)) scale(calc(1 - var(--d) * 0.05));
+  filter: brightness(calc(1 - var(--d) * 0.12));
+  transition:
+    transform 700ms var(--ease-in-out),
+    filter 500ms var(--ease-in-out);
+}
+.photo-card[aria-pressed="true"] {
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .photo-card:not([aria-pressed="true"]):hover {
+    transform: translateX(calc(var(--d) * 11% + 4%)) rotate(calc(var(--d) * 5deg + 2deg))
+      scale(calc(1 - var(--d) * 0.05));
+    filter: brightness(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: filter 300ms ease;
+  }
+}
+
+/* ---------- Scroll bar in the site's colours (Salwa, 27 Dec 2026) ---------- */
+html {
+  scrollbar-color: var(--color-green) var(--color-cream-deep);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-green);
+  border-radius: 999px;
+  border: 2px solid var(--color-cream-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-green) 85%, var(--color-ink));
 }

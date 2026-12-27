@@ -151,8 +151,9 @@ function NavMenu({
         data-placement={placement}
         className="nav-menu absolute left-1/2 z-50 w-max min-w-[12rem] -translate-x-1/2"
       >
-        {/* Brand names in Heritage Green, bold for the page you are on (Salwa, 20 Dec 2026) */}
-        <ul className="flex flex-col rounded-md bg-cream p-1.5 text-green ring-1 ring-ink/10">
+        {/* Part of the footer (Salwa, 27 Dec 2026): the same Sunny ground, and each brand set
+            exactly like the footer links, current one in bold cream */}
+        <ul className="flex flex-col items-center rounded-md bg-sunny px-6 py-2 text-ink">
           {item.children!.map((child) => {
             const here = pathname === child.href;
             return (
@@ -161,7 +162,7 @@ function NavMenu({
                   href={child.href}
                   aria-current={here ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-10 items-center rounded-sm px-3 text-sm font-medium transition-colors duration-150 ease-[ease] hover:bg-cream-deep aria-[current=page]:font-bold"
+                  className={navLinkClass}
                 >
                   {child.label}
                 </Link>
