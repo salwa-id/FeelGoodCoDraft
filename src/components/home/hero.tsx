@@ -10,7 +10,8 @@ import { FallingBubbles } from "./falling-bubbles";
 /* Where scenes two and three begin, as a share of the hero's scroll distance.
    No scroll snapping: it pulled the page to scene two on load (Salwa, 13 Dec 2026). */
 /* Where the green scene begins, as a share of the hero's scroll distance */
-const BREAKS = [0.42];
+// The green scene holds for most of the scroll, so a normal flick does not skip it (29 Dec 2026)
+const BREAKS = [0.3];
 const SLIDE_MS = 5000;
 
 /*
@@ -148,14 +149,43 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Scene two: the title as before, the second line larger, the third smaller
-            (client meeting, 22 Dec 2026). Warm Cream on green: no Sunny with green. */}
+        {/* Scene two, as the client designed it (29 Dec 2026): a spaced-out label, the big line
+            with "feel" in italic, the ethos in three short centred lines and an underlined link */}
         <div className="hero-scene hero-scene--green text-cream" data-scene-index="1">
-          <h2 className="text-h2 font-black">{hero.philosophy.title}</h2>
-          <p className="mt-6 max-w-[34ch] text-[clamp(1.125rem,0.9rem+1vw,1.75rem)] leading-snug font-bold md:mt-8">
-            {hero.philosophy.body[0]}
+          <p className="text-[clamp(0.75rem,0.7rem+0.2vw,0.9375rem)] font-normal tracking-[0.38em] uppercase">
+            {hero.philosophy.label}
           </p>
-          <p className="mt-5 max-w-[44ch] text-sm leading-relaxed md:text-base">{hero.philosophy.body[1]}</p>
+          <h2 className="mt-[clamp(2rem,1.5rem+2.5vw,4.5rem)] max-w-[14ch] text-[clamp(2.375rem,1rem+3.6vw,5rem)] leading-[1.02] font-black tracking-[-0.02em] text-balance">
+            {hero.philosophy.title.start}{" "}
+            <em className="font-black italic">{hero.philosophy.title.emphasis}</em>.
+          </h2>
+          <p className="mt-[clamp(1.75rem,1.25rem+2vw,3.5rem)] flex flex-col gap-1 text-[clamp(0.875rem,0.82rem+0.15vw,0.9375rem)] leading-relaxed">
+            {hero.philosophy.body.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </p>
+          <a
+            href={hero.philosophy.cta.href}
+            className="group mt-[clamp(1.25rem,1rem+1vw,2rem)] inline-flex min-h-11 items-center gap-2 border-b border-cream/80 text-[clamp(0.9375rem,0.88rem+0.2vw,1.0625rem)] tracking-[0.02em] transition-[border-color] duration-300 ease-[ease] hover:border-cream"
+          >
+            {hero.philosophy.cta.label}
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

@@ -15,14 +15,18 @@ export const hero = {
   /* Under the logo (client meeting, 22 Dec 2026). Brochure 2026 p3, Who we are: Company snapshot */
   intro:
     "An integrated hospitality group: owner & developer of brands, provider of bespoke hospitality solutions and outsourced management services.",
-  /* Scene 2. Brochure 2026 (15 Dec edition) p4, Our ethos (Salwa, 27 Dec 2026: brochure
-     wording only; the earlier lines came from the older December edition). */
+  /* Scene 2, exactly as the client designed it (29 Dec 2026). The body is the brochure's
+     ethos (15 Dec edition p4) in the client's line breaks. The label is spelled correctly here;
+     the client's picture read "Our philospHy". The title's last word is set in italic. */
   philosophy: {
-    title: "Our philosophy",
+    label: "Our philosophy",
+    title: { start: "It’s how you make people", emphasis: "feel" },
     body: [
-      "We believe great hospitality goes beyond good food and beautifully designed spaces.",
-      "It is about how an experience makes people feel, what they remember and why they return.",
+      "We believe great hospitality goes beyond good food & beautifully designed spaces.",
+      "It is about how an experience makes people feel,",
+      "what they remember & why they return.",
     ],
+    cta: { label: "Explore our brands", href: "#brands" },
   },
 } as const;
 

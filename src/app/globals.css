@@ -288,7 +288,7 @@
 /* ---------- Home hero (Hero) ---------- */
 .hero {
   position: relative;
-  height: 230svh; /* two scenes, each with a good stretch of scroll */
+  height: 300svh; /* two scenes; the green one holds for about 1.4 screens of scroll */
   background-color: var(--color-green);
 }
 
