@@ -300,14 +300,6 @@
   overflow: hidden;
 }
 
-.hero-bubbles {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 100svh;
-  pointer-events: none;
-}
-
 /*
  * Colour layers. Each one is masked by a circle that grows from below the stage, so the new
  * colour rises like a curtain. Ease-in-out and a long duration keep it soft; scrolling back
@@ -821,7 +813,6 @@
   header {
     position: static !important;
   }
-  .hero-bubbles,
   .hero-layer,
   .hero-controls {
     display: none;
@@ -1280,16 +1271,11 @@ main > section[data-short] {
   justify-content: flex-end;
 }
 
-/* ---------- Sections slide over one another (client reference alghalia.com, 22 Dec 2026) ----------
-   SectionStack marks every section that fits the screen with data-panel; it then holds still at
-   the top while the next section slides up over it. Taller sections scroll normally. */
+/* Sections scroll one after another like a normal page; the slide-over was removed at Salwa's
+   request (29 Dec 2026) */
 main > section,
 main > nav {
   position: relative;
-}
-main > [data-panel] {
-  position: sticky;
-  top: 0;
 }
 
 /* The page behind the menu does not scroll */

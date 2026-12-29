@@ -18,7 +18,8 @@ export type Brand = {
   summary: string;
   overview: string[];
   role: string[];
-  cover: BrandPhoto; // portrait, used in the home portfolio strip
+  cover: BrandPhoto; // portrait: the brand page photo stack, and the portfolio strip unless `strip` is set
+  strip?: BrandPhoto; // the photo in the brand portfolio strip (home and services), when it differs
   hero: BrandPhoto; // wide, top of the brand page
   gallery: BrandPhoto[];
   /* Muted background loop for the brand page hero. TODO(client): video files (MP4, ~10s, no sound) */
@@ -51,6 +52,13 @@ export const brands: Brand[] = [
       "The Feelgood Company created and developed the Ramenara brand, owns its intellectual property and licenses it to Ramenara WLL, the operating company.",
       "As the driving force behind the brand, The Feelgood Company leads its creative and culinary direction, brand development, marketing, innovation and strategic growth, while providing ongoing management support across people and operations.",
     ],
+    /* Salwa, 29 Dec 2026: this photo in the brand portfolio on home and services */
+    strip: {
+      src: "/images/brands/ramenara-table-hd.jpg",
+      alt: "Ramenara small plates and bowls shared across a candlelit table",
+      width: 1920,
+      height: 1080,
+    },
     cover: {
       src: "/images/brands/ramenara-cover.jpg",
       alt: "A bowl of ramen with noodles, greens and chilli on a wooden table",

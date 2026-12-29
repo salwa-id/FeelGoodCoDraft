@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { hero } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { FallingBubbles } from "./falling-bubbles";
 
 /* Where scenes two and three begin, as a share of the hero's scroll distance.
    No scroll snapping: it pulled the page to scene two on load (Salwa, 13 Dec 2026). */
@@ -96,7 +95,6 @@ export function Hero() {
         {/* Scene one: the restaurant photos crossfade behind the logo, which is Warm Cream here,
             an approved pairing on dark (Brand Guidelines §6) */}
         <HeroSlides active={active} />
-        <FallingBubbles avoidSelector="[data-hero-logo]" />
         {/* The green wipes in from below for scene two */}
         <span aria-hidden="true" className="hero-layer hero-layer--green" />
 

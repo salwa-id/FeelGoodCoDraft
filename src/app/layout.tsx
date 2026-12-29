@@ -4,7 +4,6 @@ import { preload } from "react-dom";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { RevealObserver } from "@/components/motion/reveal-observer";
-import { SectionStack } from "@/components/motion/section-stack";
 import { ContactNudge } from "@/components/system/contact-nudge";
 import { AnalyticsConsent } from "@/components/system/consent";
 import { OfflineBanner } from "@/components/system/offline-banner";
@@ -92,7 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ServiceWorker />
         <SiteLoader />
         <RevealObserver />
-        <SectionStack />
         <ContactNudge />
         <script
           type="application/ld+json"

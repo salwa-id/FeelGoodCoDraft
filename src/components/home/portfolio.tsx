@@ -89,7 +89,7 @@ export function Portfolio() {
                   className="folio-panel text-left text-cream"
                 >
                   <Image
-                    src={b.cover.src}
+                    src={(b.strip ?? b.cover).src}
                     alt=""
                     fill
                     sizes="(min-width: 64rem) 50vw, 90vw"
